@@ -100,6 +100,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .font-handwritten { font-family: 'Caveat', cursive; }
     [hidden] { display: none !important; }
+    .chart-hit { fill: transparent; cursor: pointer; outline: none; }
+    .chart-hit:hover, .chart-hit:focus-visible { fill: rgba(0, 208, 156, 0.08); }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -348,6 +350,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
           <svg id="trend-chart" viewBox="0 0 960 280" class="w-full min-w-[640px] h-auto" role="img" aria-label="Line chart of review theme counts by week"></svg>
         </div>
+
+        <!-- Pinned weeks comparison (click a week on the chart to pin it) -->
+        <div id="pin-compare" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Compare pinned weeks</h3>
+              <p id="pin-hint" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Click a week on the chart to pin it. Click it again to unpin.</p>
+            </div>
+            <button id="pin-clear-btn" type="button" hidden class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">close</span>
+              <span data-design-text-token="label-lg">Clear</span>
+            </button>
+          </div>
+          <div id="pin-table-wrap" hidden class="overflow-x-auto">
+            <table id="pin-table" class="w-full min-w-max border-collapse font-label text-label-lg text-on-surface tabular-nums"></table>
+          </div>
+        </div>
       </section>
 
     </main>
@@ -375,7 +394,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- 9. Floating Approval Gate (Docked Bottom Center, iOS Liquid Glass) -->
   <aside aria-labelledby="approval-gate-heading" class="fixed bottom-xl left-1/2 -translate-x-1/2 z-40 flex flex-col items-center max-w-[calc(100vw-32px)]">
     <!-- Collapsed slim bar (default) -->
-    <div id="approval-collapsed-bar" class="bg-mint-soft/75 backdrop-blur-xl border border-mint/40 ring-1 ring-mint/25 rounded-full pl-xl pr-md py-md shadow-[0_10px_36px_rgba(0,208,156,0.18),0_4px_16px_rgba(68,71,91,0.08)] flex items-center gap-xl">
+    <div id="approval-collapsed-bar" class="cursor-pointer bg-mint-soft/75 backdrop-blur-xl border border-mint/40 ring-1 ring-mint/25 rounded-full pl-xl pr-md py-md shadow-[0_10px_36px_rgba(0,208,156,0.18),0_4px_16px_rgba(68,71,91,0.08)] flex items-center gap-xl">
       <div class="flex items-center gap-sm min-w-0">
         <span class="material-symbols-outlined text-[18px] text-on-mint-soft shrink-0" aria-hidden="true">verified_user</span>
         <span id="collapsed-status-text" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap flex items-center gap-sm">
@@ -431,11 +450,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <dl class="flex flex-col gap-sm font-body text-body-md">
             <div class="flex flex-col gap-xs">
-              <dt class="font-label text-label-sm text-on-surface-muted">Top themes</dt>
+              <dt class="font-label text-body-md font-semibold text-on-surface">Top themes</dt>
               <dd id="doc-preview-themes" class="text-on-surface"></dd>
             </div>
             <div class="flex flex-col gap-xs">
-              <dt class="font-label text-label-sm text-on-surface-muted">Fee issue highlight</dt>
+              <dt class="font-label text-body-md font-semibold text-on-surface">Fee issue highlight</dt>
               <dd id="doc-preview-fee" class="text-on-surface"></dd>
             </div>
           </dl>
@@ -448,10 +467,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gmail draft preview</span>
           </div>
           <div class="px-lg py-sm border-b border-border flex items-center gap-sm font-body text-body-md">
-            <span class="font-label text-label-sm text-on-surface-muted w-14 shrink-0">To</span>
-            <span class="text-on-surface-muted italic">Empty — add recipients in Gmail</span>
-          </div>
-          <div class="px-lg py-sm border-b border-border flex items-center gap-sm font-body text-body-md">
             <span class="font-label text-label-sm text-on-surface-muted w-14 shrink-0">Subject</span>
             <span id="gmail-subject" class="text-on-surface font-medium"></span>
           </div>
@@ -462,38 +477,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Action controls -->
       <div id="approval-controls" class="flex flex-col sm:flex-row sm:items-end justify-end gap-md pt-md border-t border-border">
         <div class="flex flex-wrap items-center gap-md w-full sm:w-auto">
-          <button id="reject-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
-            <span data-design-text-token="label-lg">Reject</span>
+          <button id="copy-doc-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Copy to Google Doc</span>
           </button>
 
-          <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2">
-            <span data-design-text-token="label-lg">Approve (demo)</span>
+          <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg">Approve and open draft</span>
           </button>
         </div>
       </div>
 
-      <!-- Demo approval state -->
+      <!-- Action result message -->
       <div id="approval-success" hidden class="bg-mint-soft border border-mint rounded-md p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
         <div class="flex items-center gap-sm">
-          <span class="material-symbols-outlined text-[20px] text-on-mint-soft shrink-0" aria-hidden="true">info</span>
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-mint-soft">
-            Demo only. In the real workflow, approval runs in the notebook, appends to the Google Doc and creates a Gmail draft.
-          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-mint-soft shrink-0" aria-hidden="true">check_circle</span>
+          <span id="approval-message" role="status" data-design-text-token="label-lg" class="font-label text-label-lg text-on-mint-soft"></span>
         </div>
         <a id="success-public-log-link" href="#" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-mint-soft underline hover:opacity-80 shrink-0 whitespace-nowrap">
           View the real log
         </a>
       </div>
 
-      <!-- Rejected state -->
-      <div id="approval-rejected" hidden class="bg-soft-red-surface border border-soft-red rounded-md p-lg flex items-center justify-between gap-md">
-        <div class="flex items-center gap-sm">
-          <span class="material-symbols-outlined text-[20px] text-on-soft-red-surface" aria-hidden="true">cancel</span>
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-soft-red-surface">
-            Draft rejected — no changes saved or emailed.
-          </span>
-        </div>
-      </div>
     </div>
   </aside>
 
@@ -917,14 +923,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         svg.appendChild(xLabels);
 
-        // Selected week: dashed vertical line, drawn under the series.
-        var sel = weeks.indexOf(selectedWeek);
-        if (sel >= 0) {
+        // Marked weeks = selected week + pinned weeks. Dashed lines go under the series.
+        var marked = [];
+        weeks.forEach(function (w, idx) {
+          if (w === selectedWeek || pinnedWeeks.indexOf(w) >= 0) marked.push(idx);
+        });
+        marked.forEach(function (idx) {
           svg.appendChild(svgEl('line', {
-            x1: x(sel), y1: top - 8, x2: x(sel), y2: bottom,
+            x1: x(idx), y1: top - 8, x2: x(idx), y2: bottom,
             stroke: '#44475B', 'stroke-opacity': 0.55, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
           }));
-        }
+        });
+        // Pinned weeks get a darker x-axis label.
+        Array.prototype.forEach.call(xLabels.childNodes, function (t, idx) {
+          if (pinnedWeeks.indexOf(weeks[idx]) >= 0) { t.setAttribute('fill', '#44475B'); t.setAttribute('font-weight', '600'); }
+        });
 
         themes.forEach(function (name) {
           var pts = weeks.map(function (w, idx) {
@@ -940,8 +953,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           svg.appendChild(line);
         });
 
-        // Selected week: a dot on each line with its count beside it.
-        if (sel >= 0) {
+        // Each marked week: a dot on each line with its count beside it.
+        marked.forEach(function (sel) {
           var w = weeks[sel];
           var points = themes.map(function (name) {
             var count = Number(series[w][name]) || 0;
@@ -968,8 +981,136 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             text.textContent = String(p.count);
             svg.append(dot, text);
           });
+        });
+
+        // Clickable (and keyboard-focusable) column per week: toggles a pin.
+        var half = weeks.length > 1 ? (xLast - xFirst) / (weeks.length - 1) / 2 : (right - left) / 2;
+        weeks.forEach(function (w, idx) {
+          var x0 = Math.max(0, x(idx) - half), x1 = Math.min(960, x(idx) + half);
+          var pinned = pinnedWeeks.indexOf(w) >= 0;
+          var hit = svgEl('rect', {
+            x: x0, y: top - 12, width: x1 - x0, height: 270 - (top - 12),
+            'class': 'chart-hit', tabindex: 0, role: 'button',
+            'aria-pressed': pinned ? 'true' : 'false',
+            'aria-label': (pinned ? 'Unpin ' : 'Pin ') + w
+          });
+          hit.setAttribute('data-week', w);
+          var tip = svgEl('title');
+          tip.textContent = w + (pinned ? ' (pinned, click to unpin)' : ' (click to pin)');
+          hit.appendChild(tip);
+          hit.addEventListener('click', function () { togglePin(w); });
+          hit.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePin(w); }
+          });
+          svg.appendChild(hit);
+        });
+      }
+
+      // ---------- pinned weeks ----------
+      var pinnedWeeks = [];
+
+      function chartWeeks() {
+        var series = DATA.theme_series || {};
+        return DATA.weeks.map(function (w) { return w.week; }).reverse()
+          .filter(function (w) { return series[w]; });
+      }
+
+      function togglePin(week) {
+        var i = pinnedWeeks.indexOf(week);
+        if (i >= 0) pinnedWeeks.splice(i, 1); else pinnedWeeks.push(week);
+        renderChart(currentWeek ? currentWeek.week : null);
+        renderPinTable();
+        // Keep keyboard focus on the same week after the chart re-renders.
+        var hits = $('trend-chart').querySelectorAll('.chart-hit');
+        for (var k = 0; k < hits.length; k++) {
+          if (hits[k].getAttribute('data-week') === week && document.activeElement === document.body) { hits[k].focus(); break; }
         }
       }
+
+      function changeChip(delta) {
+        var cls = 'inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm tabular-nums ';
+        var chip, icon = null;
+        if (delta > 0) {
+          chip = el('span', cls + 'bg-soft-red-surface text-on-soft-red-surface');
+          icon = 'arrow_upward';
+        } else if (delta < 0) {
+          chip = el('span', cls + 'bg-mint-soft text-on-mint-soft');
+          icon = 'arrow_downward';
+        } else {
+          chip = el('span', cls + 'bg-surface-subtle border border-border text-on-surface-muted');
+        }
+        if (icon) {
+          var ic = el('span', 'material-symbols-outlined text-[14px]', icon);
+          ic.setAttribute('aria-hidden', 'true');
+          chip.appendChild(ic);
+        }
+        chip.appendChild(el('span', null, delta === 0 ? 'No change' : formatDelta(delta)));
+        return chip;
+      }
+
+      function renderPinTable() {
+        var table = $('pin-table');
+        var wrap = $('pin-table-wrap');
+        table.replaceChildren();
+        var order = chartWeeks();
+        var pins = order.filter(function (w) { return pinnedWeeks.indexOf(w) >= 0; }); // oldest -> newest
+        $('pin-clear-btn').hidden = pins.length === 0;
+        wrap.hidden = pins.length === 0;
+        $('pin-hint').textContent = pins.length === 0
+          ? 'Click a week on the chart to pin it. Click it again to unpin.'
+          : (pins.length === 1 ? 'Pin another week to see the change.' : 'Change compares ' + pins[0] + ' with ' + pins[pins.length - 1] + '.');
+        if (!pins.length) return;
+
+        var series = DATA.theme_series || {};
+        var thCls = 'font-label text-label-sm text-on-surface-muted font-medium py-sm px-md border-b border-border whitespace-nowrap';
+        var tdCls = 'py-sm px-md whitespace-nowrap';
+
+        var thead = el('thead');
+        var hr = el('tr');
+        var thTheme = el('th', thCls + ' text-left sticky left-0 bg-surface', 'Theme');
+        thTheme.setAttribute('scope', 'col');
+        hr.appendChild(thTheme);
+        pins.forEach(function (w) {
+          var th = el('th', thCls + ' text-right', w);
+          th.setAttribute('scope', 'col');
+          hr.appendChild(th);
+        });
+        var thChange = el('th', thCls + ' text-right', 'Change');
+        thChange.setAttribute('scope', 'col');
+        hr.appendChild(thChange);
+        thead.appendChild(hr);
+
+        var tbody = el('tbody');
+        var themes = DATA.themes || [];
+        themes.forEach(function (name, rowIdx) {
+          var border = rowIdx < themes.length - 1 ? ' border-b border-border' : '';
+          var tr = el('tr');
+          var th = el('th', tdCls + border + ' text-left font-medium sticky left-0 bg-surface');
+          th.setAttribute('scope', 'row');
+          var cell = el('span', 'inline-flex items-center gap-xs');
+          var dot = el('span', 'w-2.5 h-2.5 rounded-full inline-block shrink-0');
+          dot.style.backgroundColor = themeStyle(name).color;
+          cell.append(dot, el('span', null, themeLabel(name)));
+          th.appendChild(cell);
+          tr.appendChild(th);
+
+          var values = pins.map(function (w) { return Number(series[w][name]) || 0; });
+          values.forEach(function (v) { tr.appendChild(el('td', tdCls + border + ' text-right', v)); });
+
+          var tdChange = el('td', tdCls + border + ' text-right');
+          if (values.length >= 2) tdChange.appendChild(changeChip(values[values.length - 1] - values[0]));
+          else tdChange.appendChild(el('span', 'text-on-surface-muted', '—'));
+          tr.appendChild(tdChange);
+          tbody.appendChild(tr);
+        });
+        table.append(thead, tbody);
+      }
+
+      $('pin-clear-btn').addEventListener('click', function () {
+        pinnedWeeks = [];
+        renderChart(currentWeek ? currentWeek.week : null);
+        renderPinTable();
+      });
 
       function renderApprovalPreviews(week) {
         setText('doc-preview-week', week.week);
@@ -989,14 +1130,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setText('gmail-body', plain);
       }
 
-      // ---------- approval gate (UI only for now; backend comes next) ----------
+      // ---------- approval gate (client-side: mailto draft + Google Doc copy) ----------
       var collapsedBar = $('approval-collapsed-bar');
       var expandedPanel = $('approval-expanded-panel');
       var expandBtn = $('expand-approval-btn');
       var collapseBtn = $('collapse-approval-btn');
-      var controls = $('approval-controls');
       var successBox = $('approval-success');
-      var rejectedBox = $('approval-rejected');
+      var approvalMessage = $('approval-message');
       var statusChip = $('approval-status-chip');
       var collapsedStatusLabel = $('collapsed-status-label');
       var collapsedStatusPing = $('collapsed-status-ping');
@@ -1004,15 +1144,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var STATUS = {
         pending:  { label: 'Awaiting review', ping: true,  dot: 'bg-mint',     chip: 'bg-surface-subtle border border-border text-on-surface-muted' },
-        approved: { label: 'Approved (demo)', ping: false, dot: 'bg-mint',     chip: 'bg-mint-soft text-on-mint-soft' },
-        rejected: { label: 'Rejected',        ping: false, dot: 'bg-soft-red', chip: 'bg-soft-red-surface text-on-soft-red-surface' }
+        approved: { label: 'Approved',        ping: false, dot: 'bg-mint',     chip: 'bg-mint-soft text-on-mint-soft' }
       };
 
       function setApprovalState(state) {
         var s = STATUS[state];
-        if (controls) controls.hidden = state !== 'pending';
-        if (successBox) successBox.hidden = state !== 'approved';
-        if (rejectedBox) rejectedBox.hidden = state !== 'rejected';
+        if (state === 'pending' && successBox) { successBox.hidden = true; approvalActionId++; }
         if (statusChip) {
           statusChip.className = 'inline-flex items-center px-md py-xs rounded-full font-label text-label-sm ' + s.chip;
           statusChip.replaceChildren(labelSpan(s.label));
@@ -1022,18 +1159,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (collapsedStatusDot) collapsedStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 ' + s.dot;
       }
 
-      if (expandBtn) expandBtn.addEventListener('click', function () {
-        if (collapsedBar) collapsedBar.hidden = true;
+      // The whole collapsed bar opens the panel (clicks on the Review button bubble up to it).
+      if (collapsedBar) collapsedBar.addEventListener('click', function () {
+        collapsedBar.hidden = true;
         if (expandedPanel) expandedPanel.hidden = false;
-        expandBtn.setAttribute('aria-expanded', 'true');
+        if (expandBtn) expandBtn.setAttribute('aria-expanded', 'true');
       });
       if (collapseBtn) collapseBtn.addEventListener('click', function () {
         if (expandedPanel) expandedPanel.hidden = true;
         if (collapsedBar) collapsedBar.hidden = false;
         if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
       });
-      $('approve-btn').addEventListener('click', function () { setApprovalState('approved'); });
-      $('reject-btn').addEventListener('click', function () { setApprovalState('rejected'); });
+      // Each action bumps this, so a late async result can't overwrite a newer message.
+      var approvalActionId = 0;
+
+      function showApprovalMessage(text) {
+        approvalActionId++;
+        approvalMessage.textContent = text;
+        successBox.hidden = false;
+      }
+
+      // Plain-text draft: pulse, fee explainer bullets, sources, last checked.
+      function buildDraftText(week) {
+        var fe = DATA.fee_explainer || {};
+        var parts = [markdownToPlain(week.pulse_md, true)];
+        if ((fe.bullets || []).length) {
+          parts.push((fe.title || 'Fee explainer') + '\n' + fe.bullets.map(function (b) { return '• ' + b; }).join('\n'));
+        }
+        var names = {};
+        (DATA.all_sources || []).forEach(function (src) { names[src.url] = src.name; });
+        if ((fe.sources || []).length) {
+          parts.push('Sources\n' + fe.sources.map(function (u) { return '• ' + (names[u] ? names[u] + ': ' : '') + u; }).join('\n'));
+        }
+        if (fe.last_checked) parts.push('Last checked: ' + fe.last_checked);
+        return parts.join('\n\n');
+      }
+
+      // Copies text synchronously first (works before a new tab steals focus),
+      // then falls back to the async Clipboard API. Resolves true on success.
+      function copyText(text) {
+        var ok = false;
+        var active = document.activeElement;
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        if (active && active.focus) active.focus();
+        if (ok) return Promise.resolve(true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+        }
+        return Promise.resolve(false);
+      }
+
+      $('approve-btn').addEventListener('click', function () {
+        if (!currentWeek) return;
+        var text = buildDraftText(currentWeek);
+        var subject = 'Weekly Product Pulse + Customer Clarification: ' + currentWeek.week;
+        copyText(text);
+        // Email bodies use CRLF line breaks; everything is URL-encoded. Empty To.
+        window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+        setApprovalState('approved');
+        showApprovalMessage('Draft opened in your email app. Nothing was sent.');
+      });
+
+      $('copy-doc-btn').addEventListener('click', function () {
+        if (!currentWeek) return;
+        var copied = copyText(buildDraftText(currentWeek));
+        window.open('https://docs.new', '_blank', 'noopener');
+        var actionId = ++approvalActionId;
+        copied.then(function (ok) {
+          if (actionId !== approvalActionId) return; // a newer action already showed its message
+          showApprovalMessage(ok
+            ? 'Copied. Paste it into the new Google Doc.'
+            : 'Could not copy automatically. Use Copy in the pulse card, then paste it into the new Google Doc.');
+        });
+      });
 
       // ---------- copy pulse as plain text ----------
       var copyLabel = $('copy-pulse-label');
