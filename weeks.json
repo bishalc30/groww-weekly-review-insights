@@ -1,0 +1,1076 @@
+{
+  "generated_on": "2026-12-19",
+  "themes": [
+    "Charges and fees",
+    "Payments and withdrawals",
+    "App bugs and performance",
+    "Customer support",
+    "Trading and investing experience"
+  ],
+  "weeks": [
+    {
+      "week": "Dec 07 to Dec 13",
+      "prev_week": "Nov 30 to Dec 06",
+      "reviews_analysed": 195,
+      "kept": 84,
+      "fee_related": 18,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 31,
+          "delta": 9,
+          "example": "asks for font size option"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 17,
+          "delta": 4,
+          "example": "charges are too high on both profit and capital"
+        },
+        {
+          "theme": "Customer support",
+          "count": 16,
+          "delta": 6,
+          "example": "unable to get response to close account"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "maha Ghatia app...bahut hi baar hang hoti hai aur loss hume bear karna padta hai [Very terrible app... it hangs many times and we have to bear the loss.]"
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "It's user friendly but charges are too high compared to its competitor."
+        },
+        {
+          "theme": "Customer support",
+          "rating": 1,
+          "quote": "costumer service is very poor i am waiting in chat for hours but not replying to my query and ended suddenly without asking anything"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 17,
+          "last_week": 13,
+          "delta": 4
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 6,
+          "last_week": 10,
+          "delta": -4
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 31,
+          "last_week": 22,
+          "delta": 9
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 16,
+          "last_week": 10,
+          "delta": 6
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 14,
+          "last_week": 12,
+          "delta": 2
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 10,
+        "other": 7,
+        "account or platform charges": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Dec 07 to Dec 13  \n\n**Top themes**  \n- **App bugs & performance (31 reviews)** – frequent hangs, chart failures, install issues, missing UI options.  \n- **Charges & fees (17 reviews)** – brokerage and other fees perceived as excessive and opaque.  \n- **Customer support (16 reviews)** – slow or no response, unresolved account problems, poor communication.  \n\n**What users are saying**  \n- *App bugs & performance*: “maha Ghatia app...bahut hi baar hang hoti hai aur loss hume bear karna padta hai [Very terrible app... it hangs many times and we have to bear the loss.]”  \n- *Charges & fees*: “It's user friendly but charges are too high compared to its competitor.”  \n- *Customer support*: “costumer service is very poor i am waiting in chat for hours but not replying to my query and ended suddenly without asking anything”  \n\n**Key observation**  \nApp‑related complaints rose to 31 reviews, the biggest weekly increase, while support mentions grew by six.  \n\n**Fee confusion**  \nUsers note brokerage and per‑trade charges are unclear; 18 fee‑related reviews call out “too high” fees and missing breakdowns.  \n\n**Action ideas**  \n1. Run a stability sprint to fix chart loading, font‑size, and UI issues; 5 of 31 reviews mention an app update.  \n2. Redesign fee‑breakdown screen to display an itemised list of brokerage, pledge, and other charges.  \n3. Add a support triage channel for account‑closure, IPO, and withdrawal cases with SLA tracking.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Nov 30 to Dec 06",
+      "prev_week": "Nov 23 to Nov 29",
+      "reviews_analysed": 191,
+      "kept": 67,
+      "fee_related": 14,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 22,
+          "delta": 2,
+          "example": "Features removed and UI not fitting, family member options missing"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 13,
+          "delta": -4,
+          "example": "User wants lower charges"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "count": 12,
+          "delta": -1,
+          "example": "Search tab and watchlists for US stocks missing"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "Though the features are good but bugs are too many. Groww needs to hire better QA engineers."
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "don't install this app go to another one.. it is taking mush charges no costomer support..."
+        },
+        {
+          "theme": "Trading and investing experience",
+          "rating": 1,
+          "quote": "it doesn't allow to take buy some options"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 13,
+          "last_week": 17,
+          "delta": -4
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 10,
+          "last_week": 15,
+          "delta": -5
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 22,
+          "last_week": 20,
+          "delta": 2
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 10,
+          "last_week": 7,
+          "delta": 3
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 12,
+          "last_week": 13,
+          "delta": -1
+        }
+      ],
+      "fee_counts": {
+        "other": 6,
+        "brokerage": 5,
+        "account or platform charges": 2,
+        "DP charge": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Nov 30 to Dec 06  \n\n**Top themes**  \n- **App bugs & performance (22 reviews)** – Features disappear, UI mismatches, account‑link failures, slow or failed updates, chart loading issues and unresponsive screens.  \n- **Charges & fees (13 reviews)** – Users see higher‑than‑expected brokerage, hidden deductions, and fees that lack clear breakdowns.  \n- **Trading & investing experience (12 reviews)** – Missing US‑stock tools, unreliable stop‑loss/quick‑exit, wrong trade prices and inability to set SWP or view detailed shares.  \n\n**What users are saying**  \n- *“Though the features are good but bugs are too many. Groww needs to hire better QA engineers.”* (App bugs)  \n- *“don't install this app go to another one.. it is taking mush charges no costomer support...”* (Charges)  \n- *“it doesn't allow to take buy some options”* (Trading experience)  \n\n**Key observation**  \nBug‑related reviews increased by two while fee‑related reviews fell by six, coinciding with mentions of the latest app update.  \n\n**Fee confusion**  \nFourteen reviews flag brokerage and per‑trade charges as opaque; users cannot tell what components make up the total deduction.  \n\n**Action ideas**  \n1. Launch a rapid‑response sprint fixing the top 10 cited bugs (account switching, update failures, chart loading).  \n2. Build a fee‑breakdown page that itemises brokerage, DP and activation charges before order confirmation.  \n3. Add an in‑app “missing feature” widget to capture broken or removed functionalities for quicker product‑team routing.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Nov 23 to Nov 29",
+      "prev_week": "Nov 16 to Nov 22",
+      "reviews_analysed": 203,
+      "kept": 72,
+      "fee_related": 20,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 20,
+          "delta": 1,
+          "example": "App is cluttered with unnecessary features"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 17,
+          "delta": 1,
+          "example": "High delivery/buy‑sell charges despite zero annual fees"
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "count": 15,
+          "delta": 6,
+          "example": "Amount was deducted automatically without explanation"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "again worst login server and your support team"
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "very bad app, too much expensive, charges are high, They use AI Kind of logic, Buy price immediately drop after buying, Do not use it."
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "rating": 1,
+          "quote": "this app is very bad my money go and I did login"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 17,
+          "last_week": 16,
+          "delta": 1
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 15,
+          "last_week": 9,
+          "delta": 6
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 20,
+          "last_week": 19,
+          "delta": 1
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 7,
+          "last_week": 14,
+          "delta": -7
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 13,
+          "last_week": 11,
+          "delta": 2
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 8,
+        "other": 7,
+        "account or platform charges": 5
+      },
+      "pulse_md": "## Weekly Product Pulse: Nov 23 to Nov 29  \n\n**Top themes**  \n- **App bugs & performance (20 reviews)** – Cluttered UI, slow charts, login‑server glitches, lost feature relationships, notification failures, occasional data‑leak concerns.  \n- **Charges & fees (17 reviews)** – High per‑trade brokerage, unexpected extra charges, hidden fees, recent brokerage‑rate hike without notice.  \n- **Payments & withdrawals (15 reviews)** – Automatic deductions, delayed/failed USD transfers, high minimum‑deposit thresholds, frozen or missing balances.  \n\n**What users are saying**  \n- *App bugs & performance* – “again worst login server and your support team”  \n- *Charges & fees* – “very bad app, too much expensive, charges are high, They use AI Kind of logic, Buy price immediately drop after buying, Do not use it.”  \n- *Payments & withdrawals* – “this app is very bad my money go and I did login”  \n\n**Key observation**  \nPayments & withdrawals rose sharply week‑over‑week, while app‑bug complaints ticked up and support complaints fell.  \n\n**Fee confusion**  \nUsers cannot break down total deductions; 17 reviews call brokerage and per‑trade fees “high” or “hidden,” and 3 cite unexpected charges after a “technical glitch.”  \n\n**Action ideas**  \n1. Add an in‑app tooltip that itemises brokerage, delivery and ancillary charges per trade.  \n2. Run a performance sprint to fix chart latency, login stability and notification routing.  \n3. Launch a Payments & Withdrawals status dashboard showing real‑time transfer states and escalation paths.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Nov 16 to Nov 22",
+      "prev_week": "Nov 09 to Nov 15",
+      "reviews_analysed": 207,
+      "kept": 69,
+      "fee_related": 21,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 19,
+          "delta": -15,
+          "example": "portfolio visible amount differs from available amount by large amount"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 16,
+          "delta": -3,
+          "example": "charged for API subscription auto‑renewal without consent"
+        },
+        {
+          "theme": "Customer support",
+          "count": 14,
+          "delta": -2,
+          "example": "account closure procedure is critical and problematic"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "A very useless app for trading often stuck and deliberately losing your money without noticing it. It required a lot of improvement for a better trading experience"
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "Groww is not beginner-friendly. The app looks simple, but its charges and fee structure are confusing. There are different kinds of charges that are not clearly explained."
+        },
+        {
+          "theme": "Customer support",
+          "rating": 1,
+          "quote": "worst app in an emergency there is no response today I have lost a lot of money in communities."
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 16,
+          "last_week": 19,
+          "delta": -3
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 9,
+          "last_week": 9,
+          "delta": 0
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 19,
+          "last_week": 34,
+          "delta": -15
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 14,
+          "last_week": 16,
+          "delta": -2
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 11,
+          "last_week": 20,
+          "delta": -9
+        }
+      ],
+      "fee_counts": {
+        "other": 9,
+        "brokerage": 9,
+        "GST": 1,
+        "DP charge": 1,
+        "exit load": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Nov 16 to Nov 22  \n\n**Top themes**  \n- **App bugs & performance (19 reviews)** – portfolio amounts, NAV calculations, order delays, chart failures and crashes reported.  \n- **Charges & fees (16 reviews)** – high brokerage, hidden DP or exit‑load charges and unexpected API auto‑renewals, “confusing” fee structure.  \n- **Customer support (14 reviews)** – account‑closure hurdles, long waits, unresponsive help and privacy complaints.  \n\n**What users are saying**\n- *App bugs and performance*: \"A very useless app for trading often stuck and deliberately losing your money without noticing it. It required a lot of improvement for a better trading experience\"\n- *Charges and fees*: \"Groww is not beginner-friendly. The app looks simple, but its charges and fee structure are confusing. There are different kinds of charges that are not clearly explained.\"\n- *Customer support*: \"worst app in an emergency there is no response today I have lost a lot of money in communities.\"\n\n**Key observation**  \nBug reports dropped sharply but still dominate the issue list, while support complaints remain high.  \n\n**Fee confusion**  \nUsers cannot break down total deductions and often cite hidden DP or exit‑load fees and unexpected API auto‑renewals.  \n\n**Action ideas**  \n1. Add an in‑app “Fee breakdown” page showing brokerage, GST, DP and subscription fees per transaction.  \n2. Run a stability sprint to fix portfolio‑balance mismatches, NAV errors and chart rendering bugs.  \n3. Redesign support flow with SLA‑tracked chat, an emergency‑response banner and a self‑service account‑closure guide.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Nov 09 to Nov 15",
+      "prev_week": "Nov 02 to Nov 08",
+      "reviews_analysed": 229,
+      "kept": 98,
+      "fee_related": 21,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 34,
+          "delta": 9,
+          "example": "App shows wrong information and blocks user on international network"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "count": 20,
+          "delta": 6,
+          "example": "Requests a Trading Performance Calendar feature to track profit/loss and win rate"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 19,
+          "delta": -1,
+          "example": "App deducts ₹200 brokerage per F&O trade, totaling ₹4,000 in 20 orders"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "totally frustrating. don't take entry based on their app chart. full lagging. you will lose all your capital. The worst ever experience. making the review immediately after the trade."
+        },
+        {
+          "theme": "Trading and investing experience",
+          "rating": 1,
+          "quote": "US investment section watchlist not add... disappointing, not proper information like AUM, trading volumes etc..."
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "5 sal se brokerage kar raha hun mera loss Hai 50000 50000 mein se sirf 35000 brokerage hai bhai main lagta hun aapke liye kam kar raha hun [I am doing brokerage for 5 lakh, my loss is 50,000. Out of 50,000, only 35,000 is brokerage. Brother, I think I am working for you.]"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 19,
+          "last_week": 20,
+          "delta": -1
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 9,
+          "last_week": 13,
+          "delta": -4
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 34,
+          "last_week": 25,
+          "delta": 9
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 16,
+          "last_week": 11,
+          "delta": 5
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 20,
+          "last_week": 14,
+          "delta": 6
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 12,
+        "other": 6,
+        "account or platform charges": 2,
+        "stamp duty": 1
+      },
+      "pulse_md": "**Weekly Product Pulse: Nov 09 to Nov 15**  \n\n**Top themes**  \n- **App bugs and performance** – Wrong data, hangs, slow UI, order delays, network blocks.  \n- **Trading & investing experience** – Missing tools, UI glitches, incomplete US‑watchlist data.  \n- **Charges & fees** – High brokerage, hidden government/tax charges, unexpected F&O deductions.  \n\n**What users are saying**\n- *App bugs and performance*: \"totally frustrating. don't take entry based on their app chart. full lagging. you will lose all your capital. The worst ever experience. making the review immediately after the trade.\"\n- *Trading and investing experience*: \"US investment section watchlist not add... disappointing, not proper information like AUM, trading volumes etc...\"\n- *Charges and fees*: \"5 sal se brokerage kar raha hun mera loss Hai 50000 50000 mein se sirf 35000 brokerage hai bhai main lagta hun aapke liye kam kar raha hun [I am doing brokerage for 5 lakh, my loss is 50,000. Out of 50,000, only 35,000 is brokerage. Brother, I think I am working for you.]\"\n\n**Key observation**  \nBug‑related reviews rose sharply, many citing the latest app update and delayed support.  \n\n**Fee confusion**  \nBrokerage and tax components aren’t broken out on the order screen, leading to surprise charges.  \n\n**Action ideas**  \n1. Show a clear fee breakdown (brokerage, GST, STT) on the order‑confirmation page.  \n2. Cut chart latency, speed up order execution, and auto‑detect network blocks.  \n3. Launch a Trading Performance Calendar and enrich the US‑watchlist panel with AUM and volume data.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Nov 02 to Nov 08",
+      "prev_week": "Oct 26 to Nov 01",
+      "reviews_analysed": 195,
+      "kept": 83,
+      "fee_related": 23,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 25,
+          "delta": -15,
+          "example": "app does not support landscape mode on tablet"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 20,
+          "delta": 6,
+          "example": "deduct small amounts from customers' accounts without transparency"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "count": 14,
+          "delta": -15,
+          "example": "orders rejected and stoploss hit before price reached, no support"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 2,
+          "quote": "I am using it since 1.5 years but it's hanging now and lagging I cant trade as per my wish because it's stuck please look in this matter"
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "Simple to Use but Very Costly they're taking XYZ charges putting your holdings pledged then pledged/Unpleged charges late charges.. better switch to Zeroda"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "rating": 1,
+          "quote": "2 days gone but i not received mtf profit grow collect all profit amount reason of mtf shortfall collateral don't used grow use other like Zerodha etc zrodha is Zerodha"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 20,
+          "last_week": 14,
+          "delta": 6
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 13,
+          "last_week": 5,
+          "delta": 8
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 25,
+          "last_week": 40,
+          "delta": -15
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 11,
+          "last_week": 6,
+          "delta": 5
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 14,
+          "last_week": 29,
+          "delta": -15
+        }
+      ],
+      "fee_counts": {
+        "other": 12,
+        "brokerage": 8,
+        "account or platform charges": 3
+      },
+      "pulse_md": "## Weekly Product Pulse: Nov 02 – Nov 08  \n\n**Top themes**  \n- **App bugs & performance** – crashes, hangs and missing landscape mode block core actions.  \n- **Charges & fees** – undisclosed deductions and high brokerage/tax amounts frustrate users.  \n- **Trading & investing experience** – order rejections and lack of a consolidated portfolio view hinder execution.  \n\n**What users are saying**\n- *App bugs and performance*: \"I am using it since 1.5 years but it's hanging now and lagging I cant trade as per my wish because it's stuck please look in this matter\"\n- *Charges and fees*: \"Simple to Use but Very Costly they're taking XYZ charges putting your holdings pledged then pledged/Unpleged charges late charges.. better switch to Zeroda\"\n- *Trading and investing experience*: \"2 days gone but i not received mtf profit grow collect all profit amount reason of mtf shortfall collateral don't used grow use other like Zerodha etc zrodha is Zerodha\"\n\n**Key observation**  \nBug‑related reviews still dominate while fee‑related reviews are rising, showing growing cost anxiety.  \n\n**Fee confusion**  \nAcross 23 fee‑related reviews, users cannot distinguish brokerage, tax and hidden charges, leading to perceived over‑charging and support friction.  \n\n**Action ideas**  \n1. Run a two‑week stability sprint to fix eight high‑impact bugs (landscape, version support, PIN crash, chart hang).  \n2. Add an in‑app fee‑breakdown page that itemises brokerage, tax and ancillary charges per trade.  \n3. Deploy a unified portfolio dashboard showing invested amount, current value, % change and SWP tracking.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Oct 26 to Nov 01",
+      "prev_week": "Oct 19 to Oct 25",
+      "reviews_analysed": 246,
+      "kept": 94,
+      "fee_related": 17,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 40,
+          "delta": 4,
+          "example": "App stopped updating chart during trade, causing loss"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "count": 29,
+          "delta": 16,
+          "example": "Order did not exit, causing large loss"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 14,
+          "delta": 0,
+          "example": "Brokerage deducted far higher than expected"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "worst app... i thought my mobile was slow.. actually this app is slow for trading.."
+        },
+        {
+          "theme": "Trading and investing experience",
+          "rating": 1,
+          "quote": "poor app, doesn't execute the order at correct time even at price target, it causes loss to the investor."
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "absolutely scam high brokerage charge and oposite direction trade status today Market is down but now is going point its scam app dot trust"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 14,
+          "last_week": 14,
+          "delta": 0
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 5,
+          "last_week": 11,
+          "delta": -6
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 40,
+          "last_week": 36,
+          "delta": 4
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 6,
+          "last_week": 14,
+          "delta": -8
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 29,
+          "last_week": 13,
+          "delta": 16
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 10,
+        "other": 4,
+        "GST": 2,
+        "account or platform charges": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Oct 26 to Nov 01  \n\n**Top themes**  \n- **App bugs & performance (40 reviews)** – chart freezes, e‑sign hangs, slow UI, font‑size issues, regional blocks, exit‑button glitches, reinstall prompts.  \n- **Trading & investing experience (29 reviews)** – orders stuck or mis‑executed, IPO allotment failures, F&O access problems, bulk‑trade glitches, high brokerage impact.  \n- **Charges & fees (14 reviews)** – brokerage far higher than expected, opaque GST/tax breakdowns, unexpected deductions causing losses.  \n\n**What users are saying**\n- *App bugs and performance*: \"worst app... i thought my mobile was slow.. actually this app is slow for trading..\"\n- *Trading and investing experience*: \"poor app, doesn't execute the order at correct time even at price target, it causes loss to the investor.\"\n- *Charges and fees*: \"absolutely scam high brokerage charge and oposite direction trade status today Market is down but now is going point its scam app dot trust\"\n\n**Key observation**  \nTrading & investing issues rose sharply (+16 reviews) while app‑bug reports grew modestly (+4) and support complaints fell (‑8).  \n\n**Fee confusion**  \nUsers note brokerage and GST components are unclear; 17 fee‑related reviews say they cannot discern total deductions.  \n\n**Action ideas**  \n1. Run a bug‑sprint to fix chart rendering, e‑sign flow, and exit‑button stability.  \n2. Add an in‑app tooltip breaking down brokerage, GST and other charges per trade.  \n3. Deploy a font‑size/accessibility toggle and a region‑access checklist for UI improvements.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Oct 19 to Oct 25",
+      "prev_week": "Oct 12 to Oct 18",
+      "reviews_analysed": 195,
+      "kept": 88,
+      "fee_related": 15,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 36,
+          "delta": 12,
+          "example": "US stocks not displayed in app"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 14,
+          "delta": -5,
+          "example": "brokerage is higher than expected"
+        },
+        {
+          "theme": "Customer support",
+          "count": 14,
+          "delta": -3,
+          "example": "incorrect Aadhaar attached to account"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "gatiya h dawlod mat karo diposit 300$ ka h [Don't waste the money, the deposit is $300]"
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 2,
+          "quote": "brokerage charges are too high as compared to others....."
+        },
+        {
+          "theme": "Customer support",
+          "rating": 5,
+          "quote": "Simple, Neat ,Clean and Fast. Only cons is Customer service Rest evrything is on spot"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 14,
+          "last_week": 19,
+          "delta": -5
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 11,
+          "last_week": 8,
+          "delta": 3
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 36,
+          "last_week": 24,
+          "delta": 12
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 14,
+          "last_week": 17,
+          "delta": -3
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 13,
+          "last_week": 12,
+          "delta": 1
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 8,
+        "other": 7
+      },
+      "pulse_md": "## Weekly Product Pulse: Oct 19 to Oct 25  \n\n**Top themes**  \n- **App bugs and performance** – 36 reviews. Users report US‑stock listings missing, sign‑up failures, frozen charts, slow downloads and order‑execution loss.  \n- **Charges and fees** – 14 reviews. Complaints focus on brokerage appearing higher than expected, hidden fees for detail changes, withdrawal minimums and unrefunded verification charges.  \n- **Customer support** – 14 reviews. Issues include wrong Aadhaar linkage, delayed account re‑activation, repeated document requests and unresponsive live‑chat/phone support.  \n\n**What users are saying**  \n- *“gatiya h dawlod mat karo diposit 300$ ka h [Don't waste the money, the deposit is $300]”* – App bugs & performance  \n- *“brokerage charges are too high as compared to others.....”* – Charges and fees  \n- *“Simple, Neat ,Clean and Fast. Only cons is Customer service Rest evrything is on spot”* – Customer support  \n\n**Key observation**  \nApp‑related complaints rose sharply, showing a growing stability problem.  \n\n**Fee confusion**  \nUsers cannot see a clear breakdown of total deductions; 15 reviews mention brokerage and hidden charges as opaque, with several noting unexpected taxes and fees for routine actions.  \n\n**Action ideas**  \n1. Deploy a hot‑fix for US‑stock visibility and chart rendering; monitor crash logs for recent update issues.  \n2. Redesign the fee‑summary screen to itemise all charges and add an FAQ link for each component.  \n3. Create a triage queue for activation/Aadhaar tickets and enforce a rapid response SLA with automated status updates.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Oct 12 to Oct 18",
+      "prev_week": "Oct 05 to Oct 11",
+      "reviews_analysed": 201,
+      "kept": 80,
+      "fee_related": 21,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 24,
+          "delta": -24,
+          "example": "Full screen option missing on Android tablet"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 19,
+          "delta": -7,
+          "example": "Brokerage charges are too high and support is absent"
+        },
+        {
+          "theme": "Customer support",
+          "count": 17,
+          "delta": 4,
+          "example": "Unable to update mobile number; no response from support"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "after the recent update, unable to switch between accounts. please resolve."
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 1,
+          "quote": "too much heavy charges above than 2% on purchase"
+        },
+        {
+          "theme": "Customer support",
+          "rating": 1,
+          "quote": "with correct name as per pan it says incorrect, also just option to do exis or continue application, no option for customer support."
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 19,
+          "last_week": 26,
+          "delta": -7
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 8,
+          "last_week": 12,
+          "delta": -4
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 24,
+          "last_week": 48,
+          "delta": -24
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 17,
+          "last_week": 13,
+          "delta": 4
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 12,
+          "last_week": 15,
+          "delta": -3
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 12,
+        "other": 6,
+        "GST": 1,
+        "account or platform charges": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Oct 12 to Oct 18  \n\n**Top themes**  \n- **App bugs & performance** – 24 reviews: hangs, slow UI, missing full‑screen on tablets, broken buy/sell flow and account‑switch. **5 of the 24 app‑bug reviews mention an app update.**  \n- **Charges & fees** – 19 reviews: brokerage perceived as high, unclear breakdown, duplicate charges and missing GST details.  \n- **Customer support** – 17 reviews: no response to mobile‑number updates, long hold times, KYC upload failures and distrust of the app’s handling of money.  \n\n**What users are saying**\n- *App bugs and performance*: \"after the recent update, unable to switch between accounts. please resolve.\"\n- *Charges and fees*: \"too much heavy charges above than 2% on purchase\"\n- *Customer support*: \"with correct name as per pan it says incorrect, also just option to do exis or continue application, no option for customer support.\"\n\n**Key observation**  \nApp‑related complaints have decreased overall, while **5 of the 24 app‑bug reviews mention the update**, and customer‑support complaints have risen.  \n\n**Fee confusion**  \nUsers cannot see a clear composition of brokerage, GST and other statutory charges, leading to repeated mentions of “high” or “duplicate” fees.  \n\n**Action ideas**  \n1. Add an in‑app fee breakdown screen showing brokerage, GST, taxes and per‑trade surcharges.  \n2. Add a persistent confirmation step for sell orders and IPO auto‑pay.  \n3. Redesign support flow with a ticket‑status tracker, faster phone/chat response and self‑service for mobile‑number updates and PAN name mismatches.",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Oct 05 to Oct 11",
+      "prev_week": "Sep 28 to Oct 04",
+      "reviews_analysed": 247,
+      "kept": 114,
+      "fee_related": 28,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 48,
+          "delta": 25,
+          "example": "cannot upload birth certificate for minor account"
+        },
+        {
+          "theme": "Charges and fees",
+          "count": 26,
+          "delta": 14,
+          "example": "wants zero‑brokerage subscription plan like competitors"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "count": 15,
+          "delta": -2,
+          "example": "asks when US stock investing option will be available"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 2,
+          "quote": "I have Updated the app today and it says no healthy upstream...why do you give such hopeless updates..."
+        },
+        {
+          "theme": "Charges and fees",
+          "rating": 5,
+          "quote": "all features good but charges are very high"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "rating": 1,
+          "quote": "bonds not selling, my money stuck, fraud app, selling works on other platforms, no facility to fill 121 form, stay away for bonds,"
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 26,
+          "last_week": 12,
+          "delta": 14
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 12,
+          "last_week": 7,
+          "delta": 5
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 48,
+          "last_week": 23,
+          "delta": 25
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 13,
+          "last_week": 13,
+          "delta": 0
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 15,
+          "last_week": 17,
+          "delta": -2
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 17,
+        "other": 8,
+        "GST": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Oct 05 to Oct 11  \n\n**Top themes**  \n- **App bugs and performance (48 reviews)** – uploads fail, UI elements unresponsive, crashes after updates, missing features and lost funds.  \n- **Charges and fees (26 reviews)** – brokerage and per‑trade fees seen as too high or hidden; unexpected large deductions.  \n- **Trading & investing experience (15 reviews)** – missing US stocks, indicator updates, stop‑loss failures, limited basket‑order support.  \n\n**What users are saying**  \n- *App bugs and performance*: “I have Updated the app today and it says no healthy upstream...why do you give such hopeless updates...”  \n- *Charges and fees*: “all features good but charges are very high”  \n- *Trading & investing experience*: “bonds not selling, my money stuck, fraud app, selling works on other platforms, no facility to fill 121 form, stay away for bonds,”  \n\n**Key observation**  \nApp‑related complaints rose by 25 reviews week‑over‑week, the largest shift, indicating a surge in instability after recent releases.  \n\n**Fee confusion**  \nUsers cannot reconcile total deductions; 28 reviews mention unclear brokerage, GST, delivery or hidden charges, with several citing a single unexpected ₹15 K loss.  \n\n**Action ideas**  \n1. Launch a rapid‑response sprint to fix crashes, upload failures, and checkbox issues.  \n2. Add an in‑app fee‑breakdown screen showing brokerage, GST, delivery and ancillary charges per transaction.  \n3. Prioritise a roadmap ticket for US‑stock access and expanded indicator options.  ",
+      "checks_passed": true,
+      "check_issues": []
+    },
+    {
+      "week": "Sep 28 to Oct 04",
+      "prev_week": null,
+      "reviews_analysed": 187,
+      "kept": 72,
+      "fee_related": 15,
+      "top_issue": "App bugs and performance",
+      "top_themes": [
+        {
+          "theme": "App bugs and performance",
+          "count": 23,
+          "delta": null,
+          "example": "Finger biometric not available"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "count": 17,
+          "delta": null,
+          "example": "Max pain, support and resistance indicators removed"
+        },
+        {
+          "theme": "Customer support",
+          "count": 13,
+          "delta": null,
+          "example": "Money credited twice but not reflected, no transaction history"
+        }
+      ],
+      "quotes": [
+        {
+          "theme": "App bugs and performance",
+          "rating": 1,
+          "quote": "App is not working in computer and mobile 21st june 2022, not working in 8th September 2022, still glitch in September 2026"
+        },
+        {
+          "theme": "Trading and investing experience",
+          "rating": 1,
+          "quote": "This app is missing basic features like 1.stop loss and target for GTT in one order 2.trailing stoploss on 1tap trading screen 3.oi on 1tap trading screen"
+        },
+        {
+          "theme": "Customer support",
+          "rating": 1,
+          "quote": "worst app I am trying to contact support team to change my login credentials as registered mobile number and mail id not in service anymore, but they didn't reply."
+        }
+      ],
+      "trend": [
+        {
+          "theme": "Charges and fees",
+          "this_week": 12,
+          "last_week": null,
+          "delta": null
+        },
+        {
+          "theme": "Payments and withdrawals",
+          "this_week": 7,
+          "last_week": null,
+          "delta": null
+        },
+        {
+          "theme": "App bugs and performance",
+          "this_week": 23,
+          "last_week": null,
+          "delta": null
+        },
+        {
+          "theme": "Customer support",
+          "this_week": 13,
+          "last_week": null,
+          "delta": null
+        },
+        {
+          "theme": "Trading and investing experience",
+          "this_week": 17,
+          "last_week": null,
+          "delta": null
+        }
+      ],
+      "fee_counts": {
+        "brokerage": 7,
+        "other": 6,
+        "account or platform charges": 1,
+        "GST": 1
+      },
+      "pulse_md": "## Weekly Product Pulse: Sep 28 to Oct 04  \n\n**Top themes**  \n- **App bugs & performance (23 reviews)** – biometric login missing, slow loading, frequent update annoyance, crashes and UI glitches that block core actions.  \n- **Trading & investing experience (17 reviews)** – missing stop‑loss/target in GTT, removed indicators, incorrect executions and price displays, IPO access failures.  \n- **Customer support (13 reviews)** – delayed or no replies, unresolved KYC/nominee issues, duplicate‑credit problems, inability to change login credentials.  \n\n**What users are saying**  \n- *App bugs and performance*: “App is not working in computer and mobile 21st june 2022, not working in 8th September 2022, still glitch in September 2026”  \n- *Trading and investing experience*: “This app is missing basic features like 1.stop loss and target for GTT in one order 2.trailing stoploss on 1tap trading screen 3.oi on 1tap trading screen”  \n- *Customer support*: “worst app I am trying to contact support team to change my login credentials as registered mobile number and mail id not in service anymore, but they didn't reply.”  \n\n**Key observation**  \nFundamental functionality gaps dominate all three themes, with recent updates appearing to worsen stability.  \n\n**Fee confusion**  \nFifteen reviews flag brokerage and per‑trade charges as opaque or unexpectedly high, with users unable to break down the total deduction.  \n\n**Action ideas**  \n1. Launch a stability sprint to fix biometric login, loading times, and crash‑prone screens.  \n2. Reinstate GTT stop‑loss/target features and restore removed indicators.  \n3. Add a transparent fee‑breakdown view on the order screen with an FAQ.",
+      "checks_passed": true,
+      "check_issues": []
+    }
+  ],
+  "theme_series": {
+    "Sep 28 to Oct 04": {
+      "Charges and fees": 12,
+      "Payments and withdrawals": 7,
+      "App bugs and performance": 23,
+      "Customer support": 13,
+      "Trading and investing experience": 17
+    },
+    "Oct 05 to Oct 11": {
+      "Charges and fees": 26,
+      "Payments and withdrawals": 12,
+      "App bugs and performance": 48,
+      "Customer support": 13,
+      "Trading and investing experience": 15
+    },
+    "Oct 12 to Oct 18": {
+      "Charges and fees": 19,
+      "Payments and withdrawals": 8,
+      "App bugs and performance": 24,
+      "Customer support": 17,
+      "Trading and investing experience": 12
+    },
+    "Oct 19 to Oct 25": {
+      "Charges and fees": 14,
+      "Payments and withdrawals": 11,
+      "App bugs and performance": 36,
+      "Customer support": 14,
+      "Trading and investing experience": 13
+    },
+    "Oct 26 to Nov 01": {
+      "Charges and fees": 14,
+      "Payments and withdrawals": 5,
+      "App bugs and performance": 40,
+      "Customer support": 6,
+      "Trading and investing experience": 29
+    },
+    "Nov 02 to Nov 08": {
+      "Charges and fees": 20,
+      "Payments and withdrawals": 13,
+      "App bugs and performance": 25,
+      "Customer support": 11,
+      "Trading and investing experience": 14
+    },
+    "Nov 09 to Nov 15": {
+      "Charges and fees": 19,
+      "Payments and withdrawals": 9,
+      "App bugs and performance": 34,
+      "Customer support": 16,
+      "Trading and investing experience": 20
+    },
+    "Nov 16 to Nov 22": {
+      "Charges and fees": 16,
+      "Payments and withdrawals": 9,
+      "App bugs and performance": 19,
+      "Customer support": 14,
+      "Trading and investing experience": 11
+    },
+    "Nov 23 to Nov 29": {
+      "Charges and fees": 17,
+      "Payments and withdrawals": 15,
+      "App bugs and performance": 20,
+      "Customer support": 7,
+      "Trading and investing experience": 13
+    },
+    "Nov 30 to Dec 06": {
+      "Charges and fees": 13,
+      "Payments and withdrawals": 10,
+      "App bugs and performance": 22,
+      "Customer support": 10,
+      "Trading and investing experience": 12
+    },
+    "Dec 07 to Dec 13": {
+      "Charges and fees": 17,
+      "Payments and withdrawals": 6,
+      "App bugs and performance": 31,
+      "Customer support": 16,
+      "Trading and investing experience": 14
+    }
+  },
+  "fee_issue": "Brokerage and per-trade charges: users can't tell what makes up the total deduction",
+  "fee_explainer": {
+    "title": "What you pay on a Groww stock trade",
+    "bullets": [
+      "Brokerage is charged per executed order as the lower of Rs 20 or 0.1 % of the trade value, with a minimum of Rs 5.",
+      "For each sell transaction a DP charge of Rs 16.5 (Groww) is applied, plus a depository fee of Rs 3.5 for male or Rs 3.25 for female investors; if the sell value is under Rs 100, the Groww DP charge is Rs 0.",
+      "GST of 18 % is added on brokerage, DP charges, exchange transaction charges and SEBI turnover charges; GST is not applied to STT or stamp duty.",
+      "STT, stamp duty, exchange transaction charges and the SEBI turnover charge are statutory or regulatory fees set by the government and exchanges, not by Groww.",
+      "Pledge or unpledge of a stock (per ISIN) costs Rs 20 per order.",
+      "The complete charge breakdown for each order is displayed in the contract note and order report, and a brokerage calculator is available on Groww’s pricing page."
+    ],
+    "sources": [
+      "https://groww.in/pricing/stocks",
+      "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/discoverable/what-are-the-different-charges-mentioned-in-the-report"
+    ],
+    "last_checked": "18 Dec 2026"
+  },
+  "all_sources": [
+    {
+      "name": "Groww app on Google Play (review source)",
+      "url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww"
+    },
+    {
+      "name": "Groww pricing: stocks",
+      "url": "https://groww.in/pricing/stocks"
+    },
+    {
+      "name": "Groww help: charges in the contract note and report",
+      "url": "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/discoverable/what-are-the-different-charges-mentioned-in-the-report"
+    },
+    {
+      "name": "Groww help: charge for a delivery buy order",
+      "url": "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-pricing/what-is-the-charge-for-buy-order-delivery"
+    },
+    {
+      "name": "Groww help: what fees does Groww charge",
+      "url": "https://groww.in/help/payments/payments-charges/what-fees-does-groww-charge--58"
+    },
+    {
+      "name": "Groww pricing: futures and options (pledge charges)",
+      "url": "https://groww.in/pricing/futures-and-options"
+    }
+  ],
+  "public_doc": "https://docs.google.com/document/d/1Zkz-KbOexXYCUeibw-cjNzAg7ajUOzweaS822ijjw7I"
+}

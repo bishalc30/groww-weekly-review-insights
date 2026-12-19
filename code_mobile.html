@@ -1,0 +1,816 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Pulse — Weekly App Review Insights (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FFFFFF',
+        'on-surface': '#44475B',
+        'on-surface-muted': '#70717E',
+        'surface-subtle': '#F8F9FA',
+        'on-surface-subtle': '#44475B',
+        'border': '#E9E9EB',
+        'mint': '#00D09C',
+        'on-mint': '#002116',
+        'mint-soft': '#E8FBF6',
+        'on-mint-soft': '#00513B',
+        'mint-tint': '#F4FFF7',
+        'on-mint-tint': '#003828',
+        'soft-red': '#EB5B3C',
+        'on-soft-red': '#3D0600',
+        'soft-red-surface': '#FFEDE9',
+        'on-soft-red-surface': '#8C1800',
+        'chart-bugs': '#EB5B3C',
+        'chart-fees': '#00D09C',
+        'chart-kyc': '#4F46E5',
+        'chart-orders': '#D97706',
+        'chart-upi': '#7C7E8C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-handwritten { font-family: 'Caveat', cursive; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- 1. Sticky Glass Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-border">
+    <div class="w-full max-w-[390px] mx-auto px-lg py-lg flex flex-col gap-md">
+      <!-- Title on top -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-mint-soft text-on-mint-soft shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Review Pulse</h1>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+          Weekly insights from Groww app reviews
+        </p>
+      </div>
+
+      <!-- Handwritten note + downward curved arrow just above full-width mint week picker -->
+      <div class="relative w-full flex flex-col gap-xs">
+        <span aria-hidden="true" class="pointer-events-none absolute -inset-x-md -inset-y-sm rounded-full bg-mint/15 blur-2xl"></span>
+
+        <div id="week-picker-hint" aria-hidden="true" class="relative z-10 flex items-end gap-xs text-on-mint-soft transition-opacity duration-300 ease-out select-none pl-xs">
+          <span class="relative inline-block font-handwritten text-[18px] leading-none whitespace-nowrap px-1 text-black pb-1">
+            <svg aria-hidden="true" viewBox="0 0 200 28" preserveAspectRatio="none" class="pointer-events-none absolute -left-1 -right-1 top-1/2 -translate-y-1/2 w-[calc(100%+8px)] h-6 -z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10 C 48 6, 128 8, 197 6 L 193 21 C 136 24, 58 21, 2 24 Z" fill="#9EFF00" fill-opacity="0.65"></path>
+            </svg>
+            Pick a week to see its pulse
+          </span>
+          <svg viewBox="0 0 32 24" class="w-7 h-6 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 4 C 14 4, 21 9, 22 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M17.5 16.5 L 22.2 21 L 26.2 15.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <label for="week-selector" class="sr-only">Select review week</label>
+        <div class="relative z-10 w-full">
+          <span class="material-symbols-outlined text-[16px] text-on-mint-soft pointer-events-none absolute left-md top-1/2 -translate-y-1/2" aria-hidden="true">calendar_today</span>
+          <select id="week-selector" style="background-image: none;" class="w-full appearance-none bg-mint-soft border border-mint/40 rounded-full pl-9 pr-9 py-sm font-label text-label-lg text-on-mint-soft focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none cursor-pointer transition-colors duration-state-change ease-state-change">
+            <option value="dec07" selected>Dec 07 to Dec 13</option>
+            <option value="nov30">Nov 30 to Dec 06</option>
+            <option value="nov23">Nov 23 to Nov 29</option>
+            <option value="nov16">Nov 16 to Nov 22</option>
+          </select>
+          <span class="material-symbols-outlined text-[18px] text-on-mint-soft pointer-events-none absolute right-md top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="w-full max-w-[390px] mx-auto px-lg pt-xl pb-28 flex flex-col gap-2xl">
+
+    <main class="flex flex-col gap-2xl">
+
+      <!-- 2. How it works horizontal scroll strip -->
+      <section aria-labelledby="how-it-works-heading" class="flex flex-col gap-md">
+        <h2 id="how-it-works-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+          <span>How it works</span>
+        </h2>
+        <div class="bg-surface border border-border rounded-md p-md shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
+          <ol class="flex items-center gap-md w-max">
+            <li class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_download</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Scrape</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-xs" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cleaning_services</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Clean</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-xs" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Tag with AI</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-xs" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Write pulse</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-xs" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Fee explainer</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-xs" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mint-soft border border-mint text-on-mint-soft shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Approve</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-xs" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm shrink-0 pr-xs">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Doc + Gmail</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 3. Stats row as a 2 by 2 grid -->
+      <section aria-label="Weekly summary metrics" class="grid grid-cols-2 gap-md items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Reviews analysed</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">195</span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Explained a real problem</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">84</span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fee-related</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">18</span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Top issue</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">App bugs</span>
+        </article>
+      </section>
+
+      <!-- 4. Top themes (1 column) -->
+      <section aria-labelledby="top-themes-heading" class="flex flex-col gap-md">
+        <h2 id="top-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+          <span>Top themes</span>
+        </h2>
+        <div class="grid grid-cols-1 gap-lg items-stretch">
+          <!-- Theme 1 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="inline-flex items-center px-md py-xs rounded-full bg-chart-bugs/15 text-on-soft-red-surface font-title text-title-md">App bugs</h3>
+                <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-surface-subtle border border-border text-on-surface-muted font-label text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">64 reviews</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                Order screen freezes at 9:15 AM open and biometric login loops on Android 15.
+              </p>
+            </div>
+            <div>
+              <span data-component-id="chip-negative" data-component-type="chip" data-component-variant="negative" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-soft-red-surface text-on-soft-red-surface font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">+9 vs last week</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Theme 2 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="inline-flex items-center px-md py-xs rounded-full bg-chart-fees/15 text-on-mint-soft font-title text-title-md">Fee &amp; brokerage clarity</h3>
+                <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-surface-subtle border border-border text-on-surface-muted font-label text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">18 reviews</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                Confusion around ₹13.50 + GST DP charges and STT on small delivery sell orders.
+              </p>
+            </div>
+            <div>
+              <span data-component-id="chip-positive" data-component-type="chip" data-component-variant="positive" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-mint-soft text-on-mint-soft font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">-4 vs last week</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Theme 3 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="inline-flex items-center px-md py-xs rounded-full bg-chart-upi/20 text-on-surface font-title text-title-md">UPI &amp; mandate delays</h3>
+                <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-surface-subtle border border-border text-on-surface-muted font-label text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">14 reviews</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                SIP AutoPay approvals showing pending status for 30+ minutes after bank confirmation.
+              </p>
+            </div>
+            <div>
+              <span data-component-id="chip-negative" data-component-type="chip" data-component-variant="negative" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-soft-red-surface text-on-soft-red-surface font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">+2 vs last week</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. What users are saying (1 column) -->
+      <section aria-labelledby="quotes-heading" class="flex flex-col gap-md">
+        <h2 id="quotes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+          <span>What users are saying</span>
+        </h2>
+        <div class="grid grid-cols-1 gap-lg items-stretch">
+          <!-- Quote 1 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-mint" aria-hidden="true">format_quote</span>
+              <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Chart freezes right when I tap Buy at 9:15 AM. Had to force-close twice during Nifty expiry before the order went through.
+              </blockquote>
+            </div>
+            <div>
+              <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-chart-bugs/15 text-on-soft-red-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">App bugs</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Quote 2 (Non-English with translation) -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-mint" aria-hidden="true">format_quote</span>
+              <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                ₹20 brokerage likha tha par ₹35 kat gaya, DP charges aur STT pehle clear kyun nahi dikhate?
+              </blockquote>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-pretty">
+                Translation: &#34;It showed ₹20 brokerage but ₹35 was deducted; why aren&#39;t DP charges and STT shown clearly upfront?&#34;
+              </p>
+            </div>
+            <div>
+              <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-chart-fees/15 text-on-mint-soft font-label text-label-sm">
+                <span data-design-text-token="label-sm">Fee &amp; brokerage clarity</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Quote 3 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-mint" aria-hidden="true">format_quote</span>
+              <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                UPI AutoPay mandate approved in my bank app, yet it kept showing pending inside the dashboard for 40 minutes.
+              </blockquote>
+            </div>
+            <div>
+              <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-chart-upi/20 text-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">UPI &amp; mandate delays</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Key observation -->
+      <section aria-labelledby="key-observation-heading">
+        <div class="bg-mint-tint border border-mint rounded-md p-lg flex items-start gap-md">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mint-soft text-on-mint-soft shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 id="key-observation-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-mint-tint">
+              Key observation
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-mint-tint text-pretty">
+              Nearly half of this week&#39;s fee complaints stem from ₹13.50 + GST DP charges on single-share equity delivery sells, not brokerage. Surfacing an inline charge breakdown before order confirmation could deflect ~60% of repeat support tickets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Weekly product pulse & Fee explainer (1 column) -->
+      <section aria-label="Pulse note and fee explainer" class="grid grid-cols-1 gap-lg items-stretch">
+        <!-- Weekly product pulse -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+                <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+                <span class="relative inline-block">
+                  Weekly product pulse
+                  <svg aria-hidden="true" viewBox="0 0 220 8" preserveAspectRatio="none" class="pointer-events-none absolute left-0 -bottom-1 w-full h-2 text-mint" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 5.5 C 52 2.5, 116 6.5, 168 4 C 190 3, 206 4.5, 218 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </h2>
+              <button id="copy-pulse-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">content_copy</span>
+                <span id="copy-pulse-label" data-design-text-token="label-lg">Copy</span>
+              </button>
+            </header>
+
+            <div id="pulse-note-content" class="flex flex-col gap-md font-body text-body-md text-on-surface text-pretty">
+              <p data-design-text-token="body-md">
+                <strong>Summary (Dec 07 – Dec 13):</strong> Out of 195 Play Store and App Store reviews analysed, 84 described an actionable product issue. Bug reports rose by +9 week-over-week, concentrated in 9:15 AM chart freezes and Android 15 biometric retries.
+              </p>
+              <p data-design-text-token="body-md">
+                <strong>Fee sentiment improved (-4):</strong> Fewer users reported surprise deductions after last week&#39;s contract note email update, though 18 reviews still flagged DP charges on small delivery exits.
+              </p>
+              <p data-design-text-token="body-md">
+                <strong>Recommended next step:</strong> Prioritise the Android 15 biometric hotfix for v12.4.2 and add a pre-trade DP charge tooltip on equity sell screens.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fee explainer -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fee explainer</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+                <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+                <span class="relative inline-block">
+                  What you pay on a stock trade
+                  <svg aria-hidden="true" viewBox="0 0 220 8" preserveAspectRatio="none" class="pointer-events-none absolute left-0 -bottom-1 w-full h-2 text-mint" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 4.5 C 58 6.5, 126 2.5, 184 5 C 200 5.5, 210 4, 218 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </h2>
+            </header>
+
+            <ul class="flex flex-col gap-sm list-disc pl-xl font-body text-body-md text-on-surface">
+              <li data-design-text-token="body-md"><strong>Brokerage:</strong> ₹20 or 0.05% per executed order (whichever is lower) for equity delivery and intraday.</li>
+              <li data-design-text-token="body-md"><strong>STT (Securities Transaction Tax):</strong> 0.1% on both buy and sell for delivery; 0.025% on sell side for intraday.</li>
+              <li data-design-text-token="body-md"><strong>Exchange transaction charge:</strong> 0.00297% on NSE or 0.00375% on BSE of total trade value.</li>
+              <li data-design-text-token="body-md"><strong>SEBI turnover fee:</strong> ₹10 per crore (0.0001%) plus 18% GST on brokerage and transaction fees.</li>
+              <li data-design-text-token="body-md"><strong>Stamp duty:</strong> 0.015% on delivery buy orders; 0.003% on intraday buy orders.</li>
+              <li data-design-text-token="body-md"><strong>DP charges (sell only):</strong> ₹13.50 + 18% GST per ISIN per day when selling delivery holdings.</li>
+            </ul>
+          </div>
+
+          <footer class="flex flex-col gap-sm pt-md border-t border-border">
+            <div class="flex flex-wrap items-center gap-lg">
+              <a href="#pricing-schedule" class="font-label text-label-sm text-on-mint-soft hover:underline">
+                Groww Pricing Schedule
+              </a>
+              <a href="#statutory-charges" class="font-label text-label-sm text-on-mint-soft hover:underline">
+                NSE &amp; CDSL Statutory Charges
+              </a>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">
+              Last checked: 18 Dec 2026
+            </span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 8. Trend chart: legend wrapping below title, sideways scroll -->
+      <section aria-labelledby="trend-chart-heading" class="flex flex-col gap-md">
+        <div class="flex flex-col gap-sm">
+          <h2 id="trend-chart-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+            <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+            <span>12-week theme trend</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-x-lg gap-y-xs">
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-bugs inline-block"></span>
+              <span>App bugs</span>
+            </span>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-fees inline-block"></span>
+              <span>Fee clarity</span>
+            </span>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-kyc inline-block"></span>
+              <span>KYC &amp; login</span>
+            </span>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-orders inline-block"></span>
+              <span>Order execution</span>
+            </span>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-upi inline-block"></span>
+              <span>UPI &amp; mandates</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
+          <svg viewBox="0 0 960 280" class="w-[680px] h-auto" role="img" aria-label="Line chart of 5 review theme counts across 12 weeks">
+            <!-- Horizontal gridlines -->
+            <g class="stroke-border" stroke-width="1">
+              <line x1="48" y1="24" x2="936" y2="24"></line>
+              <line x1="48" y1="76" x2="936" y2="76"></line>
+              <line x1="48" y1="128" x2="936" y2="128"></line>
+              <line x1="48" y1="180" x2="936" y2="180"></line>
+              <line x1="48" y1="232" x2="936" y2="232"></line>
+            </g>
+
+            <!-- Y-axis labels -->
+            <g class="fill-on-surface-muted font-label text-label-sm" text-anchor="end">
+              <text x="38" y="28">80</text>
+              <text x="38" y="80">60</text>
+              <text x="38" y="132">40</text>
+              <text x="38" y="184">20</text>
+              <text x="38" y="236">0</text>
+            </g>
+
+            <!-- X-axis labels (12 weeks) -->
+            <g class="fill-on-surface-muted font-label text-label-sm" text-anchor="middle">
+              <text x="64" y="260">Sep 28</text>
+              <text x="142" y="260">Oct 05</text>
+              <text x="220" y="260">Oct 12</text>
+              <text x="298" y="260">Oct 19</text>
+              <text x="376" y="260">Oct 26</text>
+              <text x="454" y="260">Nov 02</text>
+              <text x="532" y="260">Nov 09</text>
+              <text x="610" y="260">Nov 16</text>
+              <text x="688" y="260">Nov 23</text>
+              <text x="766" y="260">Nov 30</text>
+              <text x="844" y="260">Dec 07</text>
+              <text x="922" y="260">Dec 13</text>
+            </g>
+
+            <!-- Series 1: App bugs (chart-bugs) -->
+            <polyline fill="none" class="stroke-chart-bugs" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="64,128 142,118 220,122 298,108 376,96 454,104 532,90 610,84 688,92 766,89 844,88 922,66"></polyline>
+            <!-- Series 2: Fee clarity (chart-fees) -->
+            <polyline fill="none" class="stroke-chart-fees" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="64,168 142,162 220,154 298,160 376,150 454,146 532,158 610,164 688,170 766,174 844,175 922,185"></polyline>
+            <!-- Series 3: KYC & login (chart-kyc) -->
+            <polyline fill="none" class="stroke-chart-kyc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="64,192 142,190 220,186 298,194 376,188 454,182 532,186 610,190 688,194 766,196 844,192 922,198"></polyline>
+            <!-- Series 4: Order execution (chart-orders) -->
+            <polyline fill="none" class="stroke-chart-orders" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="64,178 142,174 220,180 298,172 376,176 454,168 532,172 610,176 688,178 766,182 844,180 922,184"></polyline>
+            <!-- Series 5: UPI & mandates (chart-upi) -->
+            <polyline fill="none" class="stroke-chart-upi" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="64,204 142,200 220,206 298,198 376,202 454,196 532,198 610,202 688,196 766,200 844,201 922,196"></polyline>
+          </svg>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="pt-lg border-t border-border flex flex-col gap-sm">
+      <nav aria-label="Project links" class="flex flex-wrap items-center gap-lg">
+        <a href="#public-log" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          Public Google Doc log
+        </a>
+        <a href="#github" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          GitHub
+        </a>
+        <a href="#readme" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          README
+        </a>
+      </nav>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+        Concept project. Not affiliated with Groww.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- 9. Floating Approval Gate (Fixed Bottom Full-Width with Side Margins + Bottom Sheet) -->
+  <aside aria-labelledby="approval-gate-heading">
+    <!-- Collapsed bar (fixed bottom, full width with small side margins) -->
+    <div id="approval-collapsed-bar" class="fixed bottom-lg left-lg right-lg z-40 bg-mint-soft/75 backdrop-blur-xl border border-mint/40 ring-1 ring-mint/25 rounded-full pl-md pr-xs py-sm shadow-[0_10px_36px_rgba(0,208,156,0.18),0_4px_16px_rgba(68,71,91,0.08)] flex items-center justify-between gap-xs">
+      <div class="flex items-center gap-xs min-w-0">
+        <span class="material-symbols-outlined text-[18px] text-on-mint-soft shrink-0" aria-hidden="true">verified_user</span>
+        <span id="collapsed-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap flex items-center gap-xs">
+          <span>Approval gate ·</span>
+          <span class="inline-flex items-center gap-xs">
+            <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span id="collapsed-status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
+              <span id="collapsed-status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-mint"></span>
+            </span>
+            <span id="collapsed-status-label">Awaiting review</span>
+          </span>
+        </span>
+      </div>
+      <button id="expand-approval-btn" type="button" aria-expanded="false" aria-controls="approval-expanded-panel" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-full bg-mint text-on-mint font-label text-label-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+        <span data-design-text-token="label-sm">Review</span>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+      </button>
+    </div>
+
+    <!-- Bottom sheet backdrop -->
+    <div id="approval-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/25 backdrop-blur-xs"></div>
+
+    <!-- Expanded bottom sheet -->
+    <div id="approval-expanded-panel" hidden class="fixed inset-x-0 bottom-0 z-50 w-full max-w-[390px] mx-auto max-h-[751px] overflow-y-auto bg-surface/90 backdrop-blur-xl border-t border-border rounded-t-lg p-lg pb-xl shadow-[0_-12px_40px_rgba(68,71,91,0.16)] flex flex-col gap-lg" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+      <!-- Sheet grabber -->
+      <div class="flex justify-center" aria-hidden="true">
+        <span class="w-10 h-1 rounded-full bg-border"></span>
+      </div>
+
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">verified_user</span>
+            <h2 id="approval-gate-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Approval gate
+            </h2>
+            <span id="approval-status-chip" data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-surface-subtle border border-border text-on-surface-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Awaiting review</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Nothing is saved or emailed until a human approves.
+          </p>
+        </div>
+
+        <button id="collapse-approval-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close approval sheet" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/80 border border-border text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </header>
+
+      <!-- Previews: Google Doc entry & Email draft (1 column) -->
+      <div class="grid grid-cols-1 gap-md">
+        <!-- Google Doc entry preview -->
+        <div class="bg-surface/95 border border-border rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-border">
+            <span class="inline-flex items-center gap-xs font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">description</span>
+              <span>Google Doc entry preview</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">Dec 07 – Dec 13</span>
+          </div>
+          <dl class="flex flex-col gap-sm font-body text-body-md">
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-on-surface-muted">Top themes</dt>
+              <dd class="text-on-surface">App bugs (64, +9), Fee clarity (18, -4), UPI mandates (14, +2)</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-on-surface-muted">Fee issue highlight</dt>
+              <dd class="text-on-surface">₹13.50 + GST DP charges on single-share delivery sells remain the primary driver of fee confusion.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Email preview card styled like a mail draft -->
+        <div class="bg-surface/95 border border-border rounded-md overflow-hidden flex flex-col">
+          <div class="bg-surface-subtle/90 px-md py-sm border-b border-border flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gmail draft preview</span>
+          </div>
+          <div class="px-md py-sm border-b border-border flex items-center gap-sm font-body text-body-md">
+            <span class="font-label text-label-sm text-on-surface-muted w-14 shrink-0">To</span>
+            <span class="text-on-surface-muted italic">Empty — add recipients in Gmail</span>
+          </div>
+          <div class="px-md py-sm border-b border-border flex items-start gap-sm font-body text-body-md">
+            <span class="font-label text-label-sm text-on-surface-muted w-14 shrink-0">Subject</span>
+            <span class="text-on-surface font-medium">Weekly Product Pulse + Customer Clarification: Dec 07 to Dec 13</span>
+          </div>
+          <div class="p-md font-body text-body-md text-on-surface-muted text-pretty">
+            Hi team, this week we analysed 195 reviews (84 actionable). App bugs climbed +9 on 9:15 AM chart freezes, while fee complaints dropped -4. Attached below is the updated &#34;What you pay on a stock trade&#34; explainer for support macros.
+          </div>
+        </div>
+      </div>
+
+      <!-- Action controls: passcode + full width Reject & Approve buttons -->
+      <div id="approval-controls" class="flex flex-col gap-md pt-md border-t border-border">
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Approval passcode</span>
+          <input id="passcode-input" type="password" placeholder="Enter passcode" autocomplete="current-password" class="w-full px-md py-sm rounded bg-surface border border-border text-on-surface font-mono text-mono-md placeholder:text-on-surface-muted focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none">
+        </label>
+
+        <div class="flex flex-col gap-sm w-full">
+          <button id="reject-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+            <span data-design-text-token="label-lg">Reject</span>
+          </button>
+
+          <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Approve</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success state -->
+      <div id="approval-success" hidden class="bg-mint-soft border border-mint rounded-md p-md flex flex-col gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-mint-soft">
+            Appended to Google Doc and Gmail draft created
+          </span>
+        </div>
+        <a href="#public-log" class="font-label text-label-lg text-on-mint-soft underline hover:opacity-80">
+          View public log
+        </a>
+      </div>
+
+      <!-- Rejected state -->
+      <div id="approval-rejected" hidden class="bg-soft-red-surface border border-soft-red rounded-md p-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-on-soft-red-surface" aria-hidden="true">cancel</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-soft-red-surface">
+          Draft rejected — no changes saved or emailed.
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById('copy-pulse-btn');
+      var copyLabel = document.getElementById('copy-pulse-label');
+      var pulseContent = document.getElementById('pulse-note-content');
+
+      if (copyBtn && copyLabel && pulseContent) {
+        copyBtn.addEventListener('click', function () {
+          var text = pulseContent.innerText.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          copyLabel.textContent = 'Copied';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy';
+          }, 1800);
+        });
+      }
+
+      var collapsedBar = document.getElementById('approval-collapsed-bar');
+      var expandedPanel = document.getElementById('approval-expanded-panel');
+      var sheetBackdrop = document.getElementById('approval-sheet-backdrop');
+      var expandBtn = document.getElementById('expand-approval-btn');
+      var collapseBtn = document.getElementById('collapse-approval-btn');
+      var collapsedStatusDot = document.getElementById('collapsed-status-dot');
+
+      function openApprovalPanel() {
+        if (collapsedBar) collapsedBar.hidden = true;
+        if (sheetBackdrop) sheetBackdrop.hidden = false;
+        if (expandedPanel) expandedPanel.hidden = false;
+        if (expandBtn) expandBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeApprovalPanel() {
+        if (expandedPanel) expandedPanel.hidden = true;
+        if (sheetBackdrop) sheetBackdrop.hidden = true;
+        if (collapsedBar) collapsedBar.hidden = false;
+        if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (expandBtn) {
+        expandBtn.addEventListener('click', openApprovalPanel);
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', closeApprovalPanel);
+      }
+      if (sheetBackdrop) {
+        sheetBackdrop.addEventListener('click', closeApprovalPanel);
+      }
+
+      var approveBtn = document.getElementById('approve-btn');
+      var rejectBtn = document.getElementById('reject-btn');
+      var controls = document.getElementById('approval-controls');
+      var successBox = document.getElementById('approval-success');
+      var rejectedBox = document.getElementById('approval-rejected');
+      var statusChip = document.getElementById('approval-status-chip');
+      var collapsedStatusLabel = document.getElementById('collapsed-status-label');
+      var collapsedStatusPing = document.getElementById('collapsed-status-ping');
+
+      if (approveBtn && controls && successBox && statusChip) {
+        approveBtn.addEventListener('click', function () {
+          controls.hidden = true;
+          if (rejectedBox) rejectedBox.hidden = true;
+          successBox.hidden = false;
+          statusChip.className = 'inline-flex items-center px-md py-xs rounded-full bg-mint-soft text-on-mint-soft font-label text-label-sm';
+          statusChip.innerHTML = '<span data-design-text-token="label-sm">Approved</span>';
+          if (collapsedStatusLabel) collapsedStatusLabel.textContent = 'Approved';
+          if (collapsedStatusPing) collapsedStatusPing.hidden = true;
+          if (collapsedStatusDot) collapsedStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-mint';
+        });
+      }
+
+      if (rejectBtn && controls && rejectedBox && statusChip) {
+        rejectBtn.addEventListener('click', function () {
+          controls.hidden = true;
+          if (successBox) successBox.hidden = true;
+          rejectedBox.hidden = false;
+          statusChip.className = 'inline-flex items-center px-md py-xs rounded-full bg-soft-red-surface text-on-soft-red-surface font-label text-label-sm';
+          statusChip.innerHTML = '<span data-design-text-token="label-sm">Rejected</span>';
+          if (collapsedStatusLabel) collapsedStatusLabel.textContent = 'Rejected';
+          if (collapsedStatusPing) collapsedStatusPing.hidden = true;
+          if (collapsedStatusDot) collapsedStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-soft-red';
+        });
+      }
+
+      var weekSelector = document.getElementById('week-selector');
+      var weekHint = document.getElementById('week-picker-hint');
+      var hintStorageKey = 'reviewPulseWeekHintSeen';
+
+      if (weekHint) {
+        var seen = false;
+        try {
+          seen = localStorage.getItem(hintStorageKey) === '1';
+        } catch (e) {}
+        if (seen) {
+          weekHint.hidden = true;
+        }
+      }
+
+      if (weekSelector && weekHint) {
+        weekSelector.addEventListener('change', function () {
+          weekHint.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(function () {
+            weekHint.hidden = true;
+          }, 320);
+          try {
+            localStorage.setItem(hintStorageKey, '1');
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

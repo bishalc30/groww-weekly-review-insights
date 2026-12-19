@@ -1,0 +1,1102 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Pulse — Weekly App Review Insights</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FFFFFF',
+        'on-surface': '#44475B',
+        'on-surface-muted': '#70717E',
+        'surface-subtle': '#F8F9FA',
+        'on-surface-subtle': '#44475B',
+        'border': '#E9E9EB',
+        'mint': '#00D09C',
+        'on-mint': '#002116',
+        'mint-soft': '#E8FBF6',
+        'on-mint-soft': '#00513B',
+        'mint-tint': '#F4FFF7',
+        'on-mint-tint': '#003828',
+        'soft-red': '#EB5B3C',
+        'on-soft-red': '#3D0600',
+        'soft-red-surface': '#FFEDE9',
+        'on-soft-red-surface': '#8C1800',
+        'chart-bugs': '#EB5B3C',
+        'chart-fees': '#00D09C',
+        'chart-kyc': '#4F46E5',
+        'chart-orders': '#D97706',
+        'chart-upi': '#7C7E8C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-handwritten { font-family: 'Caveat', cursive; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- 1. Sticky Glass Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-lg sm:px-xl lg:px-2xl py-lg flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-mint-soft text-on-mint-soft">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Review Pulse</h1>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+          Weekly insights from Groww app reviews
+        </p>
+      </div>
+
+      <div class="relative w-full md:w-auto flex flex-col md:flex-row md:items-center gap-xs md:gap-md">
+        <span aria-hidden="true" class="pointer-events-none absolute -inset-x-lg -inset-y-sm rounded-full bg-mint/15 blur-2xl"></span>
+
+        <div id="week-picker-hint" aria-hidden="true" class="relative z-10 order-1 flex items-end md:items-center gap-xs text-on-mint-soft transition-opacity duration-300 ease-out select-none pl-xs md:pl-0 md:-mt-1">
+          <span class="relative inline-block font-handwritten text-[18px] leading-none whitespace-nowrap px-1 text-black pb-1 md:pb-0">
+            <svg aria-hidden="true" viewBox="0 0 200 28" preserveAspectRatio="none" class="pointer-events-none absolute -left-1 -right-1 top-1/2 -translate-y-1/2 w-[calc(100%+8px)] h-6 -z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10 C 48 6, 128 8, 197 6 L 193 21 C 136 24, 58 21, 2 24 Z" fill="#9EFF00" fill-opacity="0.65"></path>
+            </svg>
+            Pick a week to see its pulse
+          </span>
+          <svg viewBox="0 0 42 22" class="w-9 h-5 shrink-0 hidden md:block" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 5 C 16 3, 28 8, 37 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M31.5 16.2 L 37.5 17.4 L 36.2 11.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <!-- Mobile: downward curved arrow (from code_mobile.html) pointing at the picker below -->
+          <svg viewBox="0 0 32 24" class="w-7 h-6 shrink-0 md:hidden" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 4 C 14 4, 21 9, 22 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M17.5 16.5 L 22.2 21 L 26.2 15.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <label for="week-selector" class="sr-only">Select review week</label>
+        <div class="relative z-10 w-full md:w-auto order-2">
+          <span class="material-symbols-outlined text-[16px] text-on-mint-soft pointer-events-none absolute left-md top-1/2 -translate-y-1/2" aria-hidden="true">calendar_today</span>
+          <select id="week-selector" autocomplete="off" style="background-image: none;" class="w-full md:w-64 appearance-none bg-mint-soft border border-mint/40 rounded-full pl-9 pr-9 py-sm font-label text-label-lg text-on-mint-soft focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none cursor-pointer transition-colors duration-state-change ease-state-change">
+            <option value="" disabled selected>Loading weeks…</option>
+          </select>
+          <span class="material-symbols-outlined text-[18px] text-on-mint-soft pointer-events-none absolute right-md top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1280px] mx-auto px-lg sm:px-xl lg:px-2xl pt-2xl pb-24 flex flex-col gap-section">
+
+    <main class="flex flex-col gap-section">
+      <div id="load-error" role="alert" hidden class="bg-soft-red-surface border border-soft-red rounded-md p-lg font-label text-label-lg text-on-soft-red-surface"></div>
+
+      <!-- 2. How it works strip -->
+      <section aria-labelledby="how-it-works-heading" class="flex flex-col gap-md">
+        <h2 id="how-it-works-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+          <span>How it works</span>
+        </h2>
+        <div class="bg-surface border border-border rounded-md p-lg shadow-[0_1px_3px_rgba(68,71,91,0.04)]">
+          <ol class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-md">
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_download</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Scrape</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-auto hidden lg:inline-block" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cleaning_services</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Clean</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-auto hidden lg:inline-block" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tag with AI</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-auto hidden lg:inline-block" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Write pulse</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-auto hidden lg:inline-block" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Fee explainer</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-auto hidden lg:inline-block" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mint-soft border border-mint text-on-mint-soft shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Approve</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted ml-auto hidden lg:inline-block" aria-hidden="true">chevron_right</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-subtle border border-border text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Doc + Gmail</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 3. Stats row of 4 small cards -->
+      <section aria-label="Weekly summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Reviews analysed</span>
+          <span id="stat-reviews" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Explained a real problem</span>
+          <span id="stat-kept" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fee-related</span>
+          <span id="stat-fee" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Top issue</span>
+          <span id="stat-top" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-pretty">—</span>
+        </article>
+      </section>
+
+      <!-- 4. Top themes -->
+      <section aria-labelledby="top-themes-heading" class="flex flex-col gap-lg">
+        <h2 id="top-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+          <span>Top themes</span>
+        </h2>
+        <div id="themes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+          <!-- Filled from weeks.json: top_themes[] -->
+        </div>
+      </section>
+
+      <!-- 5. What users are saying -->
+      <section aria-labelledby="quotes-heading" class="flex flex-col gap-lg">
+        <h2 id="quotes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+          <span>What users are saying</span>
+        </h2>
+        <div id="quotes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+          <!-- Filled from weeks.json: quotes[] -->
+        </div>
+      </section>
+
+      <!-- 6. Key observation -->
+      <section aria-labelledby="key-observation-heading">
+        <div class="bg-mint-tint border border-mint rounded-md p-xl flex items-start gap-lg">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mint-soft text-on-mint-soft shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 id="key-observation-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-mint-tint">
+              Key observation
+            </h2>
+            <p id="key-observation-text" data-design-text-token="body-md" class="font-body text-body-md text-on-mint-tint text-pretty"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Two columns: Weekly product pulse & Fee explainer -->
+      <section aria-label="Pulse note and fee explainer" class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+        <!-- Left: Weekly product pulse -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-lg">
+            <header class="flex items-center justify-between gap-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+                <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+                <span class="relative inline-block">
+                  Weekly product pulse
+                  <svg aria-hidden="true" viewBox="0 0 220 8" preserveAspectRatio="none" class="pointer-events-none absolute left-0 -bottom-1 w-full h-2 text-mint" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 5.5 C 52 2.5, 116 6.5, 168 4 C 190 3, 206 4.5, 218 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </h2>
+              <button id="copy-pulse-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">content_copy</span>
+                <span id="copy-pulse-label" data-design-text-token="label-lg">Copy</span>
+              </button>
+            </header>
+
+            <div id="pulse-note-content" class="flex flex-col gap-md font-body text-body-md text-on-surface text-pretty">
+              <!-- Filled from weeks.json: pulse_md (rendered safely, no innerHTML) -->
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Fee explainer -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fee explainer</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+                <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+                <span class="relative inline-block">
+                  <span id="fee-title"></span>
+                  <svg aria-hidden="true" viewBox="0 0 220 8" preserveAspectRatio="none" class="pointer-events-none absolute left-0 -bottom-1 w-full h-2 text-mint" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 4.5 C 58 6.5, 126 2.5, 184 5 C 200 5.5, 210 4, 218 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </h2>
+            </header>
+
+            <ul id="fee-bullets" class="flex flex-col gap-sm list-disc pl-xl font-body text-body-md text-on-surface"></ul>
+          </div>
+
+          <footer class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm pt-md border-t border-border">
+            <div id="fee-sources" class="flex flex-wrap items-center gap-lg"></div>
+            <span id="fee-last-checked" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums"></span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 8. Trend chart: theme counts per week (from weeks.json theme_series) -->
+      <section aria-labelledby="trend-chart-heading" class="flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <h2 id="trend-chart-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+            <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+            <span id="trend-heading-text">Theme trend</span>
+          </h2>
+          <div id="trend-legend" class="flex flex-wrap items-center gap-lg"></div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
+          <svg id="trend-chart" viewBox="0 0 960 280" class="w-full min-w-[640px] h-auto" role="img" aria-label="Line chart of review theme counts by week"></svg>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="pt-xl border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+      <nav aria-label="Project links" class="flex flex-wrap items-center gap-xl">
+        <a id="public-log-link" href="#" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          Public Google Doc log
+        </a>
+        <a href="https://github.com/bishalc30/groww-weekly-review-insights" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          GitHub
+        </a>
+        <a href="#readme" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          README
+        </a>
+      </nav>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+        Concept project. Not affiliated with Groww.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- 9. Floating Approval Gate (Docked Bottom Center, iOS Liquid Glass) -->
+  <aside aria-labelledby="approval-gate-heading" class="fixed bottom-xl left-1/2 -translate-x-1/2 z-40 flex flex-col items-center max-w-[calc(100vw-32px)]">
+    <!-- Collapsed slim bar (default) -->
+    <div id="approval-collapsed-bar" class="bg-mint-soft/75 backdrop-blur-xl border border-mint/40 ring-1 ring-mint/25 rounded-full pl-xl pr-md py-md shadow-[0_10px_36px_rgba(0,208,156,0.18),0_4px_16px_rgba(68,71,91,0.08)] flex items-center gap-xl">
+      <div class="flex items-center gap-sm min-w-0">
+        <span class="material-symbols-outlined text-[18px] text-on-mint-soft shrink-0" aria-hidden="true">verified_user</span>
+        <span id="collapsed-status-text" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap flex items-center gap-sm">
+          <span class="hidden md:inline">Approval gate ·</span>
+          <span class="inline-flex items-center gap-xs">
+            <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span id="collapsed-status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
+              <span id="collapsed-status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-mint"></span>
+            </span>
+            <span id="collapsed-status-label">Awaiting review</span>
+          </span>
+        </span>
+      </div>
+      <button id="expand-approval-btn" type="button" aria-expanded="false" aria-controls="approval-expanded-panel" class="inline-flex items-center justify-center gap-xs px-xl py-sm rounded-full bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+        <span data-design-text-token="label-lg">Review</span>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+      </button>
+    </div>
+
+    <!-- Expanded panel (opens upward on click) -->
+    <div id="approval-expanded-panel" hidden class="w-[calc(100vw-32px)] max-w-4xl max-h-[839px] overflow-y-auto bg-surface/85 backdrop-blur-xl border border-surface/90 ring-1 ring-border rounded-lg p-xl shadow-[0_16px_48px_rgba(68,71,91,0.16)] flex flex-col gap-lg" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">verified_user</span>
+            <h2 id="approval-gate-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Approval gate
+            </h2>
+            <span id="approval-status-chip" data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center px-md py-xs rounded-full bg-surface-subtle border border-border text-on-surface-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Awaiting review</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Nothing is saved or emailed until a human approves.
+          </p>
+        </div>
+
+        <button id="collapse-approval-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse approval gate" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/80 border border-border text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </header>
+
+      <!-- Previews: Google Doc entry & Email draft -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <!-- Google Doc entry preview -->
+        <div class="bg-surface/90 border border-border rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-border">
+            <span class="inline-flex items-center gap-xs font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">description</span>
+              <span>Google Doc entry preview</span>
+            </span>
+            <span id="doc-preview-week" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums"></span>
+          </div>
+          <dl class="flex flex-col gap-sm font-body text-body-md">
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-on-surface-muted">Top themes</dt>
+              <dd id="doc-preview-themes" class="text-on-surface"></dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-on-surface-muted">Fee issue highlight</dt>
+              <dd id="doc-preview-fee" class="text-on-surface"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Email preview card styled like a mail draft -->
+        <div class="bg-surface/90 border border-border rounded-md overflow-hidden flex flex-col">
+          <div class="bg-surface-subtle/90 px-lg py-sm border-b border-border flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gmail draft preview</span>
+          </div>
+          <div class="px-lg py-sm border-b border-border flex items-center gap-sm font-body text-body-md">
+            <span class="font-label text-label-sm text-on-surface-muted w-14 shrink-0">To</span>
+            <span class="text-on-surface-muted italic">Empty — add recipients in Gmail</span>
+          </div>
+          <div class="px-lg py-sm border-b border-border flex items-center gap-sm font-body text-body-md">
+            <span class="font-label text-label-sm text-on-surface-muted w-14 shrink-0">Subject</span>
+            <span id="gmail-subject" class="text-on-surface font-medium"></span>
+          </div>
+          <div id="gmail-body" class="p-lg font-body text-body-md text-on-surface-muted text-pretty whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <!-- Action controls -->
+      <div id="approval-controls" class="flex flex-col sm:flex-row sm:items-end justify-between gap-md pt-md border-t border-border">
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs w-full sm:w-64">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Approval passcode</span>
+          <input id="passcode-input" type="password" placeholder="Enter passcode" autocomplete="current-password" class="w-full px-md py-sm rounded bg-surface border border-border text-on-surface font-mono text-mono-md placeholder:text-on-surface-muted focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none">
+        </label>
+
+        <div class="flex flex-wrap items-center gap-md w-full sm:w-auto">
+          <button id="reject-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+            <span data-design-text-token="label-lg">Reject</span>
+          </button>
+
+          <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Approve</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success state (shown upon approval) -->
+      <div id="approval-success" hidden class="bg-mint-soft border border-mint rounded-md p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-mint-soft">
+            Appended to Google Doc and Gmail draft created
+          </span>
+        </div>
+        <a id="success-public-log-link" href="#" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-mint-soft underline hover:opacity-80">
+          View public log
+        </a>
+      </div>
+
+      <!-- Rejected state -->
+      <div id="approval-rejected" hidden class="bg-soft-red-surface border border-soft-red rounded-md p-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-soft-red-surface" aria-hidden="true">cancel</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-soft-red-surface">
+            Draft rejected — no changes saved or emailed.
+          </span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    /*
+     * Review Pulse: wires the page to weeks.json.
+     * Security: review text is user-generated. Nothing from the data is ever
+     * parsed as HTML. Every node is built with createElement/createElementNS
+     * and filled with textContent (or append(string), which makes a text node),
+     * so any "<", ">" or "&" in a review shows up as plain text.
+     * The small markdown renderer below works the same way.
+     */
+    (function () {
+      'use strict';
+
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // Theme colours: pill background = 15% tint of colour, text = darker shade.
+      var THEME_STYLES = {
+        'App bugs and performance':         { color: '#EB5B3C', ink: '#8C1800' },
+        'Charges and fees':                 { color: '#00D09C', ink: '#00513B' },
+        'Customer support':                 { color: '#4F46E5', ink: '#3730A3' },
+        'Payments and withdrawals':         { color: '#D97706', ink: '#92400E' },
+        'Trading and investing experience': { color: '#7C7E8C', ink: '#44475B' }
+      };
+      var FALLBACK_THEME = { color: '#7C7E8C', ink: '#44475B' };
+
+      var DATA = null;
+
+      // ---------- small DOM helpers ----------
+      function $(id) { return document.getElementById(id); }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function svgEl(tag, attrs) {
+        var node = document.createElementNS(SVG_NS, tag);
+        Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+        return node;
+      }
+
+      function setText(id, text) {
+        var node = $(id);
+        if (node) node.textContent = (text === undefined || text === null || text === '') ? '—' : String(text);
+      }
+
+      function themeStyle(name) { return THEME_STYLES[name] || FALLBACK_THEME; }
+
+      // Short display labels; the data keeps the full theme names.
+      var THEME_LABELS = {
+        'App bugs and performance': 'App bugs',
+        'Charges and fees': 'Fees and charges',
+        'Customer support': 'Support',
+        'Payments and withdrawals': 'Payments',
+        'Trading and investing experience': 'Trading'
+      };
+      function themeLabel(name) { return THEME_LABELS[name] || name; }
+
+      function tint(hex, alpha) {
+        var h = hex.replace('#', '');
+        var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+      }
+
+      function applyThemePill(node, name) {
+        var s = themeStyle(name);
+        node.style.backgroundColor = tint(s.color, 0.15);
+        node.style.color = s.ink;
+      }
+
+      // Only http(s) links are allowed out of the data (blocks javascript: etc.).
+      function safeUrl(url) {
+        try {
+          var u = new URL(String(url), window.location.href);
+          return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+        } catch (e) { return '#'; }
+      }
+
+      function setLink(id, url) {
+        var a = $(id);
+        if (a) a.setAttribute('href', safeUrl(url));
+      }
+
+      function formatDelta(delta) {
+        return delta > 0 ? '+' + delta : String(delta);
+      }
+
+      // ---------- safe markdown (bold, italics, bullets, numbered lists) ----------
+      // Appends inline markdown to `parent` as text nodes, <strong> and <em>.
+      function appendInline(parent, text) {
+        var re = /\*\*(.+?)\*\*|\*(?!\s)(.+?)\*/g;
+        var last = 0, m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) parent.append(text.slice(last, m.index));
+          if (m[1] !== undefined) {
+            var strong = document.createElement('strong');
+            appendInline(strong, m[1]);
+            parent.appendChild(strong);
+          } else {
+            parent.appendChild(el('em', null, m[2]));
+          }
+          last = re.lastIndex;
+        }
+        if (last < text.length) parent.append(text.slice(last));
+      }
+
+      // Drops the first "## " title line.
+      function stripTitle(lines) {
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].trim() === '') continue;
+          if (/^##\s/.test(lines[i])) return lines.slice(i + 1);
+          break;
+        }
+        return lines;
+      }
+
+      // Renders markdown into `container`. Blank lines separate blocks;
+      // a bold label line followed by a list stays together in one block.
+      function renderMarkdown(container, md) {
+        container.replaceChildren();
+        var lines = stripTitle(String(md || '').replace(/\r/g, '').split('\n'));
+        var block = null, para = null, list = null, prevHardBreak = false;
+
+        function closeBlock() {
+          if (block && block.childNodes.length) container.appendChild(block);
+          block = null; para = null; list = null;
+        }
+
+        lines.forEach(function (raw) {
+          if (raw.trim() === '') { closeBlock(); return; }
+          var hardBreak = / {2,}$/.test(raw);
+          var line = raw.trim();
+          var bullet = line.match(/^[-*+]\s+(.*)$/);
+          var numbered = line.match(/^(\d+)[.)]\s+(.*)$/);
+          if (!block) block = el('div', 'flex flex-col gap-xs');
+
+          if (bullet || numbered) {
+            var tag = bullet ? 'ul' : 'ol';
+            if (!list || list.tagName.toLowerCase() !== tag) {
+              list = el(tag, (bullet ? 'list-disc' : 'list-decimal') + ' pl-xl flex flex-col gap-xs');
+              if (numbered && numbered[1] !== '1') list.setAttribute('start', numbered[1]);
+              block.appendChild(list);
+            }
+            var li = el('li');
+            li.setAttribute('data-design-text-token', 'body-md');
+            appendInline(li, bullet ? bullet[1] : numbered[2]);
+            list.appendChild(li);
+            para = null;
+          } else {
+            list = null;
+            var heading = line.match(/^#{1,6}\s+(.*)$/);
+            if (heading) line = '**' + heading[1] + '**';
+            if (para && !heading) {
+              if (prevHardBreak) para.appendChild(document.createElement('br'));
+              else para.append(' ');
+              appendInline(para, line);
+            } else {
+              para = el('p');
+              para.setAttribute('data-design-text-token', 'body-md');
+              appendInline(para, line);
+              block.appendChild(para);
+            }
+          }
+          prevHardBreak = hardBreak;
+        });
+        closeBlock();
+      }
+
+      function stripInline(text) {
+        return text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(?!\s)(.+?)\*/g, '$1');
+      }
+
+      // Markdown -> plain text (for Copy and the Gmail preview).
+      function markdownToPlain(md, keepTitle) {
+        var lines = String(md || '').replace(/\r/g, '').split('\n');
+        if (!keepTitle) lines = stripTitle(lines);
+        var out = lines.map(function (raw) {
+          var line = raw.replace(/\s+$/, '');
+          line = line.replace(/^\s*#{1,6}\s+/, '');
+          line = line.replace(/^\s*[-*+]\s+/, '• ');
+          return stripInline(line);
+        }).join('\n');
+        return out.replace(/\n{3,}/g, '\n\n').trim();
+      }
+
+      // Text under "**Key observation**" up to the next blank line.
+      function extractKeyObservation(md) {
+        var lines = String(md || '').replace(/\r/g, '').split('\n');
+        var start = -1;
+        for (var i = 0; i < lines.length; i++) {
+          if (/^\s*\*\*\s*Key observation\s*:?\s*\*\*\s*:?\s*$/i.test(lines[i])) { start = i + 1; break; }
+        }
+        if (start < 0) return '';
+        var parts = [];
+        for (var j = start; j < lines.length; j++) {
+          if (lines[j].trim() === '') { if (parts.length) break; continue; }
+          parts.push(lines[j].trim());
+        }
+        return parts.join(' ');
+      }
+
+      // "original text [translation]" -> { original, translation }
+      function splitTranslation(quote) {
+        var text = String(quote || '');
+        var m = text.match(/^([\s\S]*?\S)\s+\[([^\[\]]+)\]\s*$/);
+        if (!m) return { original: text, translation: null };
+        return { original: m[1], translation: m[2].trim() };
+      }
+
+      // ---------- section renderers ----------
+      function renderStats(week) {
+        setText('stat-reviews', week.reviews_analysed);
+        setText('stat-kept', week.kept);
+        setText('stat-fee', week.fee_related);
+        setText('stat-top', week.top_issue ? themeLabel(week.top_issue) : '');
+      }
+
+      function setComponent(node, id, type, variant) {
+        node.setAttribute('data-component-id', id);
+        node.setAttribute('data-component-type', type);
+        node.setAttribute('data-component-variant', variant);
+      }
+
+      function labelSpan(text) {
+        var inner = el('span', null, text);
+        inner.setAttribute('data-design-text-token', 'label-sm');
+        return inner;
+      }
+
+      function deltaChip(delta) {
+        var base = 'inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-sm tabular-nums ';
+        var chip = el('span');
+        var label;
+        if (delta > 0) {
+          setComponent(chip, 'chip-negative', 'chip', 'negative');
+          chip.className = base + 'bg-soft-red-surface text-on-soft-red-surface';
+          label = formatDelta(delta) + ' vs last week';
+        } else if (delta < 0) {
+          setComponent(chip, 'chip-positive', 'chip', 'positive');
+          chip.className = base + 'bg-mint-soft text-on-mint-soft';
+          label = formatDelta(delta) + ' vs last week';
+        } else {
+          setComponent(chip, 'chip-neutral', 'chip', 'neutral');
+          chip.className = base + 'bg-surface-subtle border border-border text-on-surface-muted';
+          label = 'No change vs last week';
+        }
+        chip.appendChild(labelSpan(label));
+        return chip;
+      }
+
+      function outlinedCard() {
+        var card = el('article', 'bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-lg h-full');
+        setComponent(card, 'card-outlined', 'card', 'outlined');
+        return card;
+      }
+
+      function themeChip(name) {
+        var chip = el('span', 'inline-flex items-center px-md py-xs rounded-full font-label text-label-sm whitespace-nowrap');
+        setComponent(chip, 'chip-neutral', 'chip', 'neutral');
+        applyThemePill(chip, name);
+        chip.appendChild(labelSpan(themeLabel(name)));
+        return chip;
+      }
+
+      function renderThemes(week) {
+        var grid = $('themes-grid');
+        grid.replaceChildren();
+        (week.top_themes || []).forEach(function (t) {
+          var card = outlinedCard();
+          var top = el('div', 'flex flex-col gap-sm');
+          var row = el('div', 'flex items-center justify-between gap-sm');
+
+          var pill = el('h3', 'inline-flex items-center px-md py-xs rounded-full font-title text-title-md whitespace-nowrap', themeLabel(t.theme));
+          pill.setAttribute('data-design-text-token', 'title-md');
+          applyThemePill(pill, t.theme);
+
+          var count = el('span', 'inline-flex items-center px-md py-xs rounded-full bg-surface-subtle border border-border text-on-surface-muted font-label text-label-sm tabular-nums shrink-0');
+          setComponent(count, 'chip-neutral', 'chip', 'neutral');
+          count.appendChild(labelSpan(t.count + (t.count === 1 ? ' review' : ' reviews')));
+
+          row.append(pill, count);
+          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty', t.example || '');
+          example.setAttribute('data-design-text-token', 'body-md');
+          top.append(row, example);
+          card.appendChild(top);
+
+          var bottom = el('div');
+          if (t.delta !== null && t.delta !== undefined) bottom.appendChild(deltaChip(t.delta));
+          card.appendChild(bottom);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderQuotes(week) {
+        var grid = $('quotes-grid');
+        grid.replaceChildren();
+        (week.quotes || []).forEach(function (q) {
+          var card = outlinedCard();
+          var top = el('div', 'flex flex-col gap-sm');
+          var icon = el('span', 'material-symbols-outlined text-[28px] text-mint', 'format_quote');
+          icon.setAttribute('aria-hidden', 'true');
+          top.appendChild(icon);
+
+          var parts = splitTranslation(q.quote);
+          var bq = el('blockquote', 'font-body text-body-md text-on-surface text-pretty', parts.original);
+          bq.setAttribute('data-design-text-token', 'body-md');
+          top.appendChild(bq);
+          if (parts.translation) {
+            var tr = el('p', 'font-label text-label-sm text-on-surface-muted text-pretty', 'Translation: "' + parts.translation + '"');
+            tr.setAttribute('data-design-text-token', 'label-sm');
+            top.appendChild(tr);
+          }
+          card.appendChild(top);
+
+          var bottom = el('div');
+          bottom.appendChild(themeChip(q.theme));
+          card.appendChild(bottom);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderKeyObservation(week) {
+        var p = $('key-observation-text');
+        p.replaceChildren();
+        var text = extractKeyObservation(week.pulse_md);
+        appendInline(p, text || 'No key observation recorded for this week.');
+      }
+
+      function renderFeeExplainer() {
+        var fe = DATA.fee_explainer || {};
+        setText('fee-title', fe.title);
+
+        var ul = $('fee-bullets');
+        ul.replaceChildren();
+        (fe.bullets || []).forEach(function (b) {
+          var li = el('li', null, b);
+          li.setAttribute('data-design-text-token', 'body-md');
+          ul.appendChild(li);
+        });
+
+        var names = {};
+        (DATA.all_sources || []).forEach(function (s) { names[s.url] = s.name; });
+        var box = $('fee-sources');
+        box.replaceChildren();
+        (fe.sources || []).forEach(function (url) {
+          var label = names[url];
+          if (!label) { try { label = new URL(url).hostname; } catch (e) { label = 'Source'; } }
+          var a = el('a', 'font-label text-label-sm text-on-mint-soft hover:underline', label);
+          a.setAttribute('href', safeUrl(url));
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+          box.appendChild(a);
+        });
+
+        $('fee-last-checked').textContent = fe.last_checked ? 'Last checked: ' + fe.last_checked : '';
+      }
+
+      // Axis step so that 4 steps cover the max with tidy integer labels.
+      function niceStep(maxValue) {
+        var raw = Math.max(1, maxValue) / 4;
+        var pow = Math.pow(10, Math.floor(Math.log10(raw)));
+        var steps = [1, 2, 2.5, 5, 10];
+        for (var i = 0; i < steps.length; i++) {
+          var s = steps[i] * pow;
+          if (s >= raw && Number.isInteger(s)) return s;
+        }
+        return Math.ceil(raw);
+      }
+
+      function weekStartLabel(week) { return String(week).split(' to ')[0]; }
+
+      function renderLegend() {
+        var legend = $('trend-legend');
+        legend.replaceChildren();
+        (DATA.themes || []).forEach(function (name) {
+          var item = el('span', 'inline-flex items-center gap-xs font-label text-label-sm text-on-surface');
+          var dot = el('span', 'w-2.5 h-2.5 rounded-full inline-block');
+          dot.style.backgroundColor = themeStyle(name).color;
+          item.append(dot, el('span', null, themeLabel(name)));
+          legend.appendChild(item);
+        });
+      }
+
+      function renderChart(selectedWeek) {
+        var svg = $('trend-chart');
+        svg.replaceChildren();
+        var series = DATA.theme_series || {};
+        var themes = DATA.themes || [];
+
+        // Oldest -> newest, following data.weeks (which is newest first).
+        var weeks = DATA.weeks.map(function (w) { return w.week; }).reverse()
+          .filter(function (w) { return series[w]; });
+        Object.keys(series).forEach(function (w) { if (weeks.indexOf(w) < 0) weeks.push(w); });
+
+        $('trend-heading-text').textContent = weeks.length + '-week theme trend';
+        svg.setAttribute('aria-label', 'Line chart of ' + themes.length + ' review theme counts across ' + weeks.length + ' weeks');
+        if (!weeks.length) return;
+
+        var left = 48, right = 936, top = 24, bottom = 232, xFirst = 64, xLast = 922;
+        function x(i) { return weeks.length === 1 ? (xFirst + xLast) / 2 : xFirst + i * (xLast - xFirst) / (weeks.length - 1); }
+
+        var max = 0;
+        weeks.forEach(function (w) { themes.forEach(function (t) { max = Math.max(max, Number(series[w][t]) || 0); }); });
+        var step = niceStep(max), yMax = step * 4;
+        function y(v) { return bottom - (v / yMax) * (bottom - top); }
+
+        var grid = svgEl('g', { 'class': 'stroke-border', 'stroke-width': 1 });
+        var yLabels = svgEl('g', { 'class': 'fill-on-surface-muted font-label text-label-sm', 'text-anchor': 'end' });
+        for (var i = 0; i <= 4; i++) {
+          var value = yMax - i * step;
+          grid.appendChild(svgEl('line', { x1: left, y1: y(value), x2: right, y2: y(value) }));
+          var label = svgEl('text', { x: 38, y: y(value) + 4 });
+          label.textContent = String(value);
+          yLabels.appendChild(label);
+        }
+        svg.append(grid, yLabels);
+
+        var xLabels = svgEl('g', { 'class': 'fill-on-surface-muted font-label text-label-sm', 'text-anchor': 'middle' });
+        weeks.forEach(function (w, idx) {
+          var t = svgEl('text', { x: x(idx), y: 260 });
+          t.textContent = weekStartLabel(w);
+          xLabels.appendChild(t);
+        });
+        svg.appendChild(xLabels);
+
+        // Selected week: dashed vertical line, drawn under the series.
+        var sel = weeks.indexOf(selectedWeek);
+        if (sel >= 0) {
+          svg.appendChild(svgEl('line', {
+            x1: x(sel), y1: top - 8, x2: x(sel), y2: bottom,
+            stroke: '#44475B', 'stroke-opacity': 0.55, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
+          }));
+        }
+
+        themes.forEach(function (name) {
+          var pts = weeks.map(function (w, idx) {
+            return x(idx).toFixed(1) + ',' + y(Number(series[w][name]) || 0).toFixed(1);
+          }).join(' ');
+          var line = svgEl('polyline', {
+            fill: 'none', stroke: themeStyle(name).color, 'stroke-width': 2.5,
+            'stroke-linecap': 'round', 'stroke-linejoin': 'round', points: pts
+          });
+          var title = svgEl('title');
+          title.textContent = themeLabel(name);
+          line.appendChild(title);
+          svg.appendChild(line);
+        });
+      }
+
+      function renderApprovalPreviews(week) {
+        setText('doc-preview-week', week.week);
+        setText('doc-preview-themes', (week.top_themes || []).map(function (t) {
+          var hasDelta = t.delta !== null && t.delta !== undefined;
+          return themeLabel(t.theme) + ' (' + t.count + (hasDelta ? ', ' + formatDelta(t.delta) : '') + ')';
+        }).join(', '));
+        setText('doc-preview-fee', DATA.fee_issue);
+
+        setText('gmail-subject', 'Weekly Product Pulse + Customer Clarification: ' + week.week);
+        var plain = markdownToPlain(week.pulse_md, false);
+        if (plain.length > 300) {
+          var cut = plain.slice(0, 300);
+          var sp = cut.lastIndexOf(' ');
+          plain = (sp > 240 ? cut.slice(0, sp) : cut).replace(/[\s,;:–-]+$/, '') + '…';
+        }
+        setText('gmail-body', plain);
+      }
+
+      // ---------- approval gate (UI only for now; backend comes next) ----------
+      var collapsedBar = $('approval-collapsed-bar');
+      var expandedPanel = $('approval-expanded-panel');
+      var expandBtn = $('expand-approval-btn');
+      var collapseBtn = $('collapse-approval-btn');
+      var controls = $('approval-controls');
+      var successBox = $('approval-success');
+      var rejectedBox = $('approval-rejected');
+      var statusChip = $('approval-status-chip');
+      var collapsedStatusLabel = $('collapsed-status-label');
+      var collapsedStatusPing = $('collapsed-status-ping');
+      var collapsedStatusDot = $('collapsed-status-dot');
+
+      var STATUS = {
+        pending:  { label: 'Awaiting review', ping: true,  dot: 'bg-mint',     chip: 'bg-surface-subtle border border-border text-on-surface-muted' },
+        approved: { label: 'Approved',        ping: false, dot: 'bg-mint',     chip: 'bg-mint-soft text-on-mint-soft' },
+        rejected: { label: 'Rejected',        ping: false, dot: 'bg-soft-red', chip: 'bg-soft-red-surface text-on-soft-red-surface' }
+      };
+
+      function setApprovalState(state) {
+        var s = STATUS[state];
+        if (controls) controls.hidden = state !== 'pending';
+        if (successBox) successBox.hidden = state !== 'approved';
+        if (rejectedBox) rejectedBox.hidden = state !== 'rejected';
+        if (statusChip) {
+          statusChip.className = 'inline-flex items-center px-md py-xs rounded-full font-label text-label-sm ' + s.chip;
+          statusChip.replaceChildren(labelSpan(s.label));
+        }
+        if (collapsedStatusLabel) collapsedStatusLabel.textContent = s.label;
+        if (collapsedStatusPing) collapsedStatusPing.hidden = !s.ping;
+        if (collapsedStatusDot) collapsedStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 ' + s.dot;
+      }
+
+      if (expandBtn) expandBtn.addEventListener('click', function () {
+        if (collapsedBar) collapsedBar.hidden = true;
+        if (expandedPanel) expandedPanel.hidden = false;
+        expandBtn.setAttribute('aria-expanded', 'true');
+      });
+      if (collapseBtn) collapseBtn.addEventListener('click', function () {
+        if (expandedPanel) expandedPanel.hidden = true;
+        if (collapsedBar) collapsedBar.hidden = false;
+        if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
+      });
+      $('approve-btn').addEventListener('click', function () { setApprovalState('approved'); });
+      $('reject-btn').addEventListener('click', function () { setApprovalState('rejected'); });
+
+      // ---------- copy pulse as plain text ----------
+      var copyLabel = $('copy-pulse-label');
+      var currentWeek = null;
+      $('copy-pulse-btn').addEventListener('click', function () {
+        if (!currentWeek) return;
+        var text = markdownToPlain(currentWeek.pulse_md, true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        copyLabel.textContent = 'Copied';
+        setTimeout(function () { copyLabel.textContent = 'Copy'; }, 1800);
+      });
+
+      // ---------- week picker + hint ----------
+      var weekSelector = $('week-selector');
+      var weekHint = $('week-picker-hint');
+      var hintStorageKey = 'reviewPulseWeekHintSeen';
+
+      if (weekHint) {
+        var seen = false;
+        try { seen = localStorage.getItem(hintStorageKey) === '1'; } catch (e) {}
+        if (seen) weekHint.hidden = true;
+      }
+
+      function render(weekLabel) {
+        var week = DATA.weeks.filter(function (w) { return w.week === weekLabel; })[0];
+        if (!week) return;
+        currentWeek = week;
+        renderStats(week);
+        renderThemes(week);
+        renderQuotes(week);
+        renderKeyObservation(week);
+        renderMarkdown($('pulse-note-content'), week.pulse_md);
+        renderChart(week.week);
+        renderApprovalPreviews(week);
+        setApprovalState('pending'); // a different week is a different draft to review
+      }
+
+      weekSelector.addEventListener('change', function () {
+        if (DATA) render(weekSelector.value);
+        if (weekHint) {
+          weekHint.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(function () { weekHint.hidden = true; }, 320);
+        }
+        try { localStorage.setItem(hintStorageKey, '1'); } catch (e) {}
+      });
+
+      function showError(message) {
+        var box = $('load-error');
+        box.textContent = message;
+        box.hidden = false;
+        var opt = el('option', null, 'No data');
+        opt.value = '';
+        weekSelector.replaceChildren(opt);
+      }
+
+      // ---------- load ----------
+      fetch('weeks.json', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.weeks) || !data.weeks.length) throw new Error('weeks.json has no weeks');
+          DATA = data;
+
+          // data.weeks is newest first; the first one is labelled Latest.
+          weekSelector.replaceChildren();
+          data.weeks.forEach(function (w, idx) {
+            var opt = el('option', null, idx === 0 ? w.week + ' (Latest)' : w.week);
+            opt.value = w.week;
+            if (idx === 0) { opt.defaultSelected = true; opt.selected = true; }
+            weekSelector.appendChild(opt);
+          });
+          weekSelector.selectedIndex = 0;
+
+          renderFeeExplainer();
+          renderLegend();
+          setLink('public-log-link', data.public_doc);
+          setLink('success-public-log-link', data.public_doc);
+          render(data.weeks[0].week);
+        })
+        .catch(function (err) {
+          showError('Could not load weeks.json (' + err.message + '). Serve this folder over HTTP, for example with "python -m http.server", then open http://localhost:8000.');
+        });
+    })();
+  </script>
+
+
+</body></html>
