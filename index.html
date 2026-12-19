@@ -218,8 +218,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- 3. Stats row of 4 small cards -->
-      <section aria-label="Weekly summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+      <!-- 3 + 4. Desktop (lg+): stats 2x2 (~40%) beside Top themes (~60%), equal height. Stacked below lg. -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-section lg:gap-xl items-stretch">
+      <!-- 3. Stats: 4 small cards -->
+      <section aria-label="Weekly summary metrics" class="grid grid-cols-1 sm:grid-cols-2 gap-lg items-stretch lg:col-span-2 lg:auto-rows-fr">
         <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Reviews analysed</span>
           <span id="stat-reviews" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
@@ -242,15 +244,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 4. Top themes -->
-      <section aria-labelledby="top-themes-heading" class="flex flex-col gap-lg">
+      <section aria-labelledby="top-themes-heading" class="flex flex-col gap-lg lg:col-span-3">
         <h2 id="top-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
           <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
           <span>Top themes</span>
         </h2>
-        <div id="themes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
-          <!-- Filled from weeks.json: top_themes[] -->
+        <div id="themes-grid" class="grid grid-cols-1 gap-xl items-stretch lg:gap-md lg:flex-1 lg:auto-rows-fr">
+          <!-- Filled from weeks.json: top_themes[] (cards below lg, compact rows at lg+) -->
         </div>
       </section>
+      </div>
 
       <!-- 5. What users are saying -->
       <section aria-labelledby="quotes-heading" class="flex flex-col gap-lg">
@@ -298,10 +301,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">content_copy</span>
                 <span id="copy-pulse-label" data-design-text-token="label-lg">Copy</span>
               </button>
-              <button id="email-pulse-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
-                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">mail</span>
-                <span id="email-pulse-label" data-design-text-token="label-lg">Email this to me</span>
-              </button>
               </div>
             </header>
 
@@ -314,7 +313,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Right: Fee explainer -->
         <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-lg h-full">
           <div class="flex flex-col gap-md">
-            <header class="flex flex-col gap-xs">
+            <header class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fee explainer</span>
               <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
                 <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
@@ -325,6 +325,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </svg>
                 </span>
               </h2>
+            </div>
+              <button id="copy-fee-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">content_copy</span>
+                <span id="copy-fee-label" data-design-text-token="label-lg">Copy</span>
+              </button>
             </header>
 
             <ul id="fee-bullets" class="flex flex-col gap-sm list-disc pl-xl font-body text-body-md text-on-surface"></ul>
@@ -345,6 +350,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="trend-heading-text">Theme trend</span>
           </h2>
           <div id="trend-legend" class="flex flex-wrap items-center gap-lg"></div>
+        </div>
+
+        <!-- Handwritten hint: points down at the chart's week columns; fades out after the first pin -->
+        <div id="chart-pin-hint" aria-hidden="true" class="flex items-end gap-xs pl-xl -mb-sm text-on-mint-soft transition-opacity duration-300 ease-out select-none">
+          <span class="relative inline-block font-handwritten text-[18px] leading-none whitespace-nowrap px-1 text-black pb-1">
+            <svg aria-hidden="true" viewBox="0 0 200 28" preserveAspectRatio="none" class="pointer-events-none absolute -left-1 -right-1 top-1/2 -translate-y-1/2 w-[calc(100%+8px)] h-6 -z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10 C 48 6, 128 8, 197 6 L 193 21 C 136 24, 58 21, 2 24 Z" fill="#9EFF00" fill-opacity="0.65"></path>
+            </svg>
+            Click any week to compare
+          </span>
+          <svg viewBox="0 0 32 24" class="w-7 h-6 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 4 C 14 4, 21 9, 22 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M17.5 16.5 L 22.2 21 L 26.2 15.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
         </div>
 
         <div class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
@@ -396,9 +415,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Collapsed slim bar (default) -->
     <div id="approval-collapsed-bar" class="cursor-pointer bg-mint-soft/75 backdrop-blur-xl border border-mint/40 ring-1 ring-mint/25 rounded-full pl-xl pr-md py-md shadow-[0_10px_36px_rgba(0,208,156,0.18),0_4px_16px_rgba(68,71,91,0.08)] flex items-center gap-xl">
       <div class="flex items-center gap-sm min-w-0">
-        <span class="material-symbols-outlined text-[18px] text-on-mint-soft shrink-0" aria-hidden="true">verified_user</span>
         <span id="collapsed-status-text" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap flex items-center gap-sm">
-          <span class="hidden md:inline">Approval gate ·</span>
           <span class="inline-flex items-center gap-xs">
             <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
               <span id="collapsed-status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
@@ -416,7 +433,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Expanded panel (opens upward on click) -->
     <div id="approval-expanded-panel" hidden class="w-[calc(100vw-32px)] max-w-4xl max-h-[839px] overflow-y-auto bg-surface/85 backdrop-blur-xl border border-surface/90 ring-1 ring-border rounded-lg p-xl shadow-[0_16px_48px_rgba(68,71,91,0.16)] flex flex-col gap-lg" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
-      <header class="flex items-start justify-between gap-md">
+      <!-- Collapse chevron: sticky, so it stays pinned top right while the panel scrolls -->
+      <div class="sticky top-0 z-20 h-0 -mb-lg flex justify-end pointer-events-none">
+        <button id="collapse-approval-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse approval gate" class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-mint-soft border border-mint text-on-mint-soft shadow-[0_2px_8px_rgba(0,208,156,0.18)] hover:bg-mint/25 hover:border-on-mint-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+
+      <header class="flex items-start justify-between gap-md pr-14">
         <div class="flex flex-col gap-xs">
           <div class="flex items-center gap-sm">
             <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">verified_user</span>
@@ -431,10 +455,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Nothing is saved or emailed until a human approves.
           </p>
         </div>
-
-        <button id="collapse-approval-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse approval gate" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/80 border border-border text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
-        </button>
       </header>
 
       <!-- Previews: Google Doc entry & Email draft -->
@@ -479,7 +499,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-center gap-md w-full sm:w-auto">
           <button id="copy-doc-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint whitespace-nowrap">
             <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">description</span>
-            <span data-design-text-token="label-lg">Copy to Google Doc</span>
+            <span data-design-text-token="label-lg">Paste into Google Doc</span>
           </button>
 
           <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 whitespace-nowrap">
@@ -773,8 +793,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         grid.replaceChildren();
         (week.top_themes || []).forEach(function (t) {
           var card = outlinedCard();
-          var top = el('div', 'flex flex-col gap-sm');
-          var row = el('div', 'flex items-center justify-between gap-sm');
+          // lg+: compact single row (pill, count, one-liner, delta). Below lg: the card layout as before.
+          card.classList.add('lg:flex-row', 'lg:items-center', 'lg:gap-md', 'lg:px-lg', 'lg:py-md');
+          var top = el('div', 'flex flex-col gap-sm lg:flex-row lg:items-center lg:gap-md lg:flex-1 lg:min-w-0');
+          var row = el('div', 'flex items-center justify-between gap-sm lg:justify-start lg:shrink-0');
 
           var pill = el('h3', 'inline-flex items-center px-md py-xs rounded-full font-title text-title-md whitespace-nowrap', themeLabel(t.theme));
           pill.setAttribute('data-design-text-token', 'title-md');
@@ -785,12 +807,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           count.appendChild(labelSpan(t.count + (t.count === 1 ? ' review' : ' reviews')));
 
           row.append(pill, count);
-          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty', t.example || '');
+          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty lg:truncate lg:min-w-0 lg:flex-1', t.example || '');
           example.setAttribute('data-design-text-token', 'body-md');
+          if (t.example) example.setAttribute('title', t.example);
           top.append(row, example);
           card.appendChild(top);
 
-          var bottom = el('div');
+          var bottom = el('div', 'lg:shrink-0');
           if (t.delta !== null && t.delta !== undefined) bottom.appendChild(deltaChip(t.delta));
           card.appendChild(bottom);
           grid.appendChild(card);
@@ -1009,6 +1032,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // ---------- pinned weeks ----------
       var pinnedWeeks = [];
 
+      // Chart hint: fades out after the first pin and stays hidden on later visits.
+      var chartHint = $('chart-pin-hint');
+      var chartHintKey = 'reviewPulseChartHintSeen';
+      if (chartHint) {
+        var chartHintSeen = false;
+        try { chartHintSeen = localStorage.getItem(chartHintKey) === '1'; } catch (e) {}
+        if (chartHintSeen) chartHint.hidden = true;
+      }
+      function hideChartHint() {
+        if (chartHint && !chartHint.hidden) {
+          chartHint.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(function () { chartHint.hidden = true; }, 320);
+        }
+        try { localStorage.setItem(chartHintKey, '1'); } catch (e) {}
+      }
+
       function chartWeeks() {
         var series = DATA.theme_series || {};
         return DATA.weeks.map(function (w) { return w.week; }).reverse()
@@ -1017,7 +1056,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function togglePin(week) {
         var i = pinnedWeeks.indexOf(week);
-        if (i >= 0) pinnedWeeks.splice(i, 1); else pinnedWeeks.push(week);
+        if (i >= 0) pinnedWeeks.splice(i, 1); else { pinnedWeeks.push(week); hideChartHint(); }
         renderChart(currentWeek ? currentWeek.week : null);
         renderPinTable();
         // Keep keyboard focus on the same week after the chart re-renders.
@@ -1130,7 +1169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setText('gmail-body', plain);
       }
 
-      // ---------- approval gate (client-side: mailto draft + Google Doc copy) ----------
+      // ---------- approval gate (client-side: Gmail compose draft + Google Doc paste) ----------
       var collapsedBar = $('approval-collapsed-bar');
       var expandedPanel = $('approval-expanded-panel');
       var expandBtn = $('expand-approval-btn');
@@ -1181,8 +1220,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Plain-text draft: pulse, fee explainer bullets, sources, last checked.
       function buildDraftText(week) {
+        return [markdownToPlain(week.pulse_md, true), buildFeeText()].filter(Boolean).join('\n\n');
+      }
+
+      // Plain-text fee explainer: title + bullets, sources with links, last checked.
+      function buildFeeText() {
         var fe = DATA.fee_explainer || {};
-        var parts = [markdownToPlain(week.pulse_md, true)];
+        var parts = [];
         if ((fe.bullets || []).length) {
           parts.push((fe.title || 'Fee explainer') + '\n' + fe.bullets.map(function (b) { return '• ' + b; }).join('\n'));
         }
@@ -1223,12 +1267,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!currentWeek) return;
         var text = buildDraftText(currentWeek);
         var subject = 'Weekly Product Pulse + Customer Clarification: ' + currentWeek.week;
-        copyText(text);
-        // Email bodies use CRLF line breaks; everything is URL-encoded. Empty To.
-        window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+        copyText(text); // full text to the clipboard first
+        // Gmail compose URLs get unreliable when long: over 6000 encoded chars, send only the pulse.
+        var body = encodeURIComponent(text);
+        if (body.length > 6000) {
+          body = encodeURIComponent(markdownToPlain(currentWeek.pulse_md, true) +
+            '\n\nFull fee explainer copied to your clipboard. Paste it below.');
+        }
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(subject) +
+          '&body=' + body, '_blank', 'noopener');
         setApprovalState('approved');
-        showApprovalMessage('Draft opened in your email app. Nothing was sent.');
+        showApprovalMessage('Draft opened in Gmail. Nothing was sent. The full text is also on your clipboard.');
       });
 
       $('copy-doc-btn').addEventListener('click', function () {
@@ -1239,7 +1288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         copied.then(function (ok) {
           if (actionId !== approvalActionId) return; // a newer action already showed its message
           showApprovalMessage(ok
-            ? 'Copied. Paste it into the new Google Doc.'
+            ? 'Copied. Press Ctrl+V (Cmd+V on Mac) in the new Google Doc.'
             : 'Could not copy automatically. Use Copy in the pulse card, then paste it into the new Google Doc.');
         });
       });
@@ -1257,22 +1306,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setTimeout(function () { copyLabel.textContent = 'Copy'; }, 1800);
       });
 
-      // ---------- email pulse via mailto: (empty To), clipboard as fallback ----------
-      var emailLabel = $('email-pulse-label');
-      var emailResetTimer = null;
-      $('email-pulse-btn').addEventListener('click', function () {
-        if (!currentWeek) return;
-        var text = markdownToPlain(currentWeek.pulse_md, true);
-        var subject = 'Groww Weekly Product Pulse: ' + currentWeek.week;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(function () {});
-        }
-        // Email bodies use CRLF line breaks; everything is URL-encoded.
-        window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
-        emailLabel.textContent = 'Opened your email app';
-        clearTimeout(emailResetTimer);
-        emailResetTimer = setTimeout(function () { emailLabel.textContent = 'Email this to me'; }, 2500);
+      // ---------- copy fee explainer as plain text ----------
+      var feeCopyLabel = $('copy-fee-label');
+      var feeCopyTimer = null;
+      $('copy-fee-btn').addEventListener('click', function () {
+        if (!DATA) return;
+        copyText(buildFeeText());
+        feeCopyLabel.textContent = 'Copied';
+        clearTimeout(feeCopyTimer);
+        feeCopyTimer = setTimeout(function () { feeCopyLabel.textContent = 'Copy'; }, 1800);
       });
 
       // ---------- week picker + hint ----------
