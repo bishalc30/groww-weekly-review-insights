@@ -291,10 +291,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </svg>
                 </span>
               </h2>
-              <button id="copy-pulse-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+              <div class="flex flex-wrap items-center justify-end gap-sm">
+              <button id="copy-pulse-btn"data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
                 <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">content_copy</span>
                 <span id="copy-pulse-label" data-design-text-token="label-lg">Copy</span>
               </button>
+              <button id="email-pulse-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">mail</span>
+                <span id="email-pulse-label" data-design-text-token="label-lg">Email this to me</span>
+              </button>
+              </div>
             </header>
 
             <div id="pulse-note-content" class="flex flex-col gap-md font-body text-body-md text-on-surface text-pretty">
@@ -454,33 +460,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Action controls -->
-      <div id="approval-controls" class="flex flex-col sm:flex-row sm:items-end justify-between gap-md pt-md border-t border-border">
-        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs w-full sm:w-64">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Approval passcode</span>
-          <input id="passcode-input" type="password" placeholder="Enter passcode" autocomplete="current-password" class="w-full px-md py-sm rounded bg-surface border border-border text-on-surface font-mono text-mono-md placeholder:text-on-surface-muted focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none">
-        </label>
-
+      <div id="approval-controls" class="flex flex-col sm:flex-row sm:items-end justify-end gap-md pt-md border-t border-border">
         <div class="flex flex-wrap items-center gap-md w-full sm:w-auto">
           <button id="reject-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
             <span data-design-text-token="label-lg">Reject</span>
           </button>
 
           <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2">
-            <span data-design-text-token="label-lg">Approve</span>
+            <span data-design-text-token="label-lg">Approve (demo)</span>
           </button>
         </div>
       </div>
 
-      <!-- Success state (shown upon approval) -->
+      <!-- Demo approval state -->
       <div id="approval-success" hidden class="bg-mint-soft border border-mint rounded-md p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
         <div class="flex items-center gap-sm">
-          <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">check_circle</span>
+          <span class="material-symbols-outlined text-[20px] text-on-mint-soft shrink-0" aria-hidden="true">info</span>
           <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-mint-soft">
-            Appended to Google Doc and Gmail draft created
+            Demo only. In the real workflow, approval runs in the notebook, appends to the Google Doc and creates a Gmail draft.
           </span>
         </div>
-        <a id="success-public-log-link" href="#" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-mint-soft underline hover:opacity-80">
-          View public log
+        <a id="success-public-log-link" href="#" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-mint-soft underline hover:opacity-80 shrink-0 whitespace-nowrap">
+          View the real log
         </a>
       </div>
 
@@ -854,18 +855,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         $('fee-last-checked').textContent = fe.last_checked ? 'Last checked: ' + fe.last_checked : '';
       }
 
-      // Axis step so that 4 steps cover the max with tidy integer labels.
-      function niceStep(maxValue) {
-        var raw = Math.max(1, maxValue) / 4;
-        var pow = Math.pow(10, Math.floor(Math.log10(raw)));
-        var steps = [1, 2, 2.5, 5, 10];
-        for (var i = 0; i < steps.length; i++) {
-          var s = steps[i] * pow;
-          if (s >= raw && Number.isInteger(s)) return s;
-        }
-        return Math.ceil(raw);
-      }
-
       function weekStartLabel(week) { return String(week).split(' to ')[0]; }
 
       function renderLegend() {
@@ -900,18 +889,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         var max = 0;
         weeks.forEach(function (w) { themes.forEach(function (t) { max = Math.max(max, Number(series[w][t]) || 0); }); });
-        var step = niceStep(max), yMax = step * 4;
+        // Y-axis max = data max rounded up to the next 10.
+        var yMax = Math.max(10, Math.ceil(max / 10) * 10);
         function y(v) { return bottom - (v / yMax) * (bottom - top); }
+
+        // Gridlines every 10 (every 20 above 60), always including the max.
+        var tickStep = yMax > 60 ? 20 : 10;
+        var ticks = [];
+        for (var v = 0; v < yMax; v += tickStep) { if (yMax - v >= tickStep / 2) ticks.push(v); }
+        ticks.push(yMax);
 
         var grid = svgEl('g', { 'class': 'stroke-border', 'stroke-width': 1 });
         var yLabels = svgEl('g', { 'class': 'fill-on-surface-muted font-label text-label-sm', 'text-anchor': 'end' });
-        for (var i = 0; i <= 4; i++) {
-          var value = yMax - i * step;
+        ticks.forEach(function (value) {
           grid.appendChild(svgEl('line', { x1: left, y1: y(value), x2: right, y2: y(value) }));
           var label = svgEl('text', { x: 38, y: y(value) + 4 });
           label.textContent = String(value);
           yLabels.appendChild(label);
-        }
+        });
         svg.append(grid, yLabels);
 
         var xLabels = svgEl('g', { 'class': 'fill-on-surface-muted font-label text-label-sm', 'text-anchor': 'middle' });
@@ -944,6 +939,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           line.appendChild(title);
           svg.appendChild(line);
         });
+
+        // Selected week: a dot on each line with its count beside it.
+        if (sel >= 0) {
+          var w = weeks[sel];
+          var points = themes.map(function (name) {
+            var count = Number(series[w][name]) || 0;
+            return { name: name, count: count, cy: y(count), ly: y(count) };
+          });
+          // Nudge labels apart so close counts don't overlap (13px minimum gap).
+          var sorted = points.slice().sort(function (a, b) { return a.cy - b.cy; });
+          for (var k = 1; k < sorted.length; k++) {
+            if (sorted[k].ly - sorted[k - 1].ly < 13) sorted[k].ly = sorted[k - 1].ly + 13;
+          }
+          var labelLeft = x(sel) + 32 > 960; // only flip left if the label would leave the chart
+          points.forEach(function (p) {
+            var st = themeStyle(p.name);
+            var dot = svgEl('circle', { cx: x(sel), cy: p.cy, r: 4, fill: st.color, stroke: '#FFFFFF', 'stroke-width': 1.5 });
+            var dotTitle = svgEl('title');
+            dotTitle.textContent = themeLabel(p.name) + ': ' + p.count;
+            dot.appendChild(dotTitle);
+            var text = svgEl('text', {
+              x: labelLeft ? x(sel) - 8 : x(sel) + 8, y: p.ly + 4,
+              'text-anchor': labelLeft ? 'end' : 'start',
+              'class': 'font-label text-label-sm tabular-nums', fill: st.ink,
+              stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round'
+            });
+            text.textContent = String(p.count);
+            svg.append(dot, text);
+          });
+        }
       }
 
       function renderApprovalPreviews(week) {
@@ -979,7 +1004,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var STATUS = {
         pending:  { label: 'Awaiting review', ping: true,  dot: 'bg-mint',     chip: 'bg-surface-subtle border border-border text-on-surface-muted' },
-        approved: { label: 'Approved',        ping: false, dot: 'bg-mint',     chip: 'bg-mint-soft text-on-mint-soft' },
+        approved: { label: 'Approved (demo)', ping: false, dot: 'bg-mint',     chip: 'bg-mint-soft text-on-mint-soft' },
         rejected: { label: 'Rejected',        ping: false, dot: 'bg-soft-red', chip: 'bg-soft-red-surface text-on-soft-red-surface' }
       };
 
@@ -1021,6 +1046,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         copyLabel.textContent = 'Copied';
         setTimeout(function () { copyLabel.textContent = 'Copy'; }, 1800);
+      });
+
+      // ---------- email pulse via mailto: (empty To), clipboard as fallback ----------
+      var emailLabel = $('email-pulse-label');
+      var emailResetTimer = null;
+      $('email-pulse-btn').addEventListener('click', function () {
+        if (!currentWeek) return;
+        var text = markdownToPlain(currentWeek.pulse_md, true);
+        var subject = 'Groww Weekly Product Pulse: ' + currentWeek.week;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        // Email bodies use CRLF line breaks; everything is URL-encoded.
+        window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+        emailLabel.textContent = 'Opened your email app';
+        clearTimeout(emailResetTimer);
+        emailResetTimer = setTimeout(function () { emailLabel.textContent = 'Email this to me'; }, 2500);
       });
 
       // ---------- week picker + hint ----------
