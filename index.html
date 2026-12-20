@@ -1,7 +1,16 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Review Pulse — Weekly App Review Insights</title>
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('reviewPulseTheme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -10,22 +19,23 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'surface': '#FFFFFF',
-        'on-surface': '#44475B',
-        'on-surface-muted': '#70717E',
-        'surface-subtle': '#F8F9FA',
-        'on-surface-subtle': '#44475B',
-        'border': '#E9E9EB',
-        'mint': '#00D09C',
-        'on-mint': '#002116',
-        'mint-soft': '#E8FBF6',
-        'on-mint-soft': '#00513B',
-        'mint-tint': '#F4FFF7',
-        'on-mint-tint': '#003828',
-        'soft-red': '#EB5B3C',
-        'on-soft-red': '#3D0600',
-        'soft-red-surface': '#FFEDE9',
-        'on-soft-red-surface': '#8C1800',
+        // Light/dark values live in CSS variables (see <style>), so every class follows the theme.
+        'surface': 'rgb(var(--c-surface) / <alpha-value>)',
+        'on-surface': 'rgb(var(--c-on-surface) / <alpha-value>)',
+        'on-surface-muted': 'rgb(var(--c-on-surface-muted) / <alpha-value>)',
+        'surface-subtle': 'rgb(var(--c-surface-subtle) / <alpha-value>)',
+        'on-surface-subtle': 'rgb(var(--c-on-surface-subtle) / <alpha-value>)',
+        'border': 'rgb(var(--c-border) / <alpha-value>)',
+        'mint': 'rgb(var(--c-mint) / <alpha-value>)',
+        'on-mint': 'rgb(var(--c-on-mint) / <alpha-value>)',
+        'mint-soft': 'rgb(var(--c-mint-soft) / <alpha-value>)',
+        'on-mint-soft': 'rgb(var(--c-on-mint-soft) / <alpha-value>)',
+        'mint-tint': 'rgb(var(--c-mint-tint) / <alpha-value>)',
+        'on-mint-tint': 'rgb(var(--c-on-mint-tint) / <alpha-value>)',
+        'soft-red': 'rgb(var(--c-soft-red) / <alpha-value>)',
+        'on-soft-red': 'rgb(var(--c-on-soft-red) / <alpha-value>)',
+        'soft-red-surface': 'rgb(var(--c-soft-red-surface) / <alpha-value>)',
+        'on-soft-red-surface': 'rgb(var(--c-on-soft-red-surface) / <alpha-value>)',
         'chart-bugs': '#EB5B3C',
         'chart-fees': '#00D09C',
         'chart-kyc': '#4F46E5',
@@ -84,7 +94,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -102,11 +112,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     .chart-hit { fill: transparent; cursor: pointer; outline: none; }
     .chart-hit:hover, .chart-hit:focus-visible { fill: rgba(0, 208, 156, 0.08); }
+
+    /* Colour tokens (RGB triples). Light by default; true-black dark theme on html.dark. */
+    :root {
+      --c-surface: 255 255 255; --c-on-surface: 68 71 91; --c-on-surface-muted: 112 113 126;
+      --c-surface-subtle: 248 249 250; --c-on-surface-subtle: 68 71 91; --c-border: 233 233 235;
+      --c-mint: 0 208 156; --c-on-mint: 0 33 22; --c-mint-soft: 232 251 246; --c-on-mint-soft: 0 81 59;
+      --c-mint-tint: 244 255 247; --c-on-mint-tint: 0 56 40;
+      --c-soft-red: 235 91 60; --c-on-soft-red: 61 6 0; --c-soft-red-surface: 255 237 233; --c-on-soft-red-surface: 140 24 0;
+    }
+    html.dark {
+      color-scheme: dark;
+      --c-surface: 10 10 10; --c-on-surface: 245 245 245; --c-on-surface-muted: 163 163 163;
+      --c-surface-subtle: 20 20 20; --c-on-surface-subtle: 245 245 245; --c-border: 31 31 31;
+      --c-mint: 0 208 156; --c-on-mint: 0 33 22; --c-mint-soft: 6 38 29; --c-on-mint-soft: 94 235 196;
+      --c-mint-tint: 4 26 19; --c-on-mint-tint: 207 251 234;
+      --c-soft-red: 235 91 60; --c-on-soft-red: 255 200 190; --c-soft-red-surface: 42 15 9; --c-on-soft-red-surface: 255 154 130;
+    }
+    /* Theme pills: background tint is inline; text colour switches with the theme. */
+    .theme-pill { color: var(--pill-ink); }
+    html.dark .theme-pill { color: var(--pill-ink-dark); }
+    /* Highlighter behind handwritten hints: solid on black so the black text stays readable. */
+    html.dark path[fill="#9EFF00"] { fill-opacity: 1; }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-surface dark:bg-black text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <!-- 1. Sticky Glass Top Bar -->
-  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-border">
+  <header class="sticky top-0 z-30 bg-surface/80 dark:bg-black/80 backdrop-blur-md border-b border-border">
     <div class="max-w-[1280px] mx-auto px-lg sm:px-xl lg:px-2xl py-lg flex flex-col md:flex-row md:items-center md:justify-between gap-md">
       <div class="flex flex-col gap-xs">
         <div class="flex items-center gap-md">
@@ -142,12 +174,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <label for="week-selector" class="sr-only">Select review week</label>
-        <div class="relative z-10 w-full md:w-auto order-2">
+        <div class="relative z-10 w-full md:w-auto order-2 flex items-center gap-sm">
+          <!-- Theme toggle (sun/moon), left of the week picker -->
+          <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-border text-on-surface hover:bg-surface-subtle hover:border-mint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        <div class="relative flex-1 md:flex-none">
           <span class="material-symbols-outlined text-[16px] text-on-mint-soft pointer-events-none absolute left-md top-1/2 -translate-y-1/2" aria-hidden="true">calendar_today</span>
           <select id="week-selector" autocomplete="off" style="background-image: none;" class="w-full md:w-64 appearance-none bg-mint-soft border border-mint/40 rounded-full pl-9 pr-9 py-sm font-label text-label-lg text-on-mint-soft focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none cursor-pointer transition-colors duration-state-change ease-state-change">
             <option value="" disabled selected>Loading weeks…</option>
           </select>
           <span class="material-symbols-outlined text-[18px] text-on-mint-soft pointer-events-none absolute right-md top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+        </div>
         </div>
       </div>
     </div>
@@ -255,6 +293,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
       </div>
 
+      <!-- 8. Trend chart: theme counts per week (from weeks.json theme_series) -->
+      <section aria-labelledby="trend-chart-heading" class="flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <h2 id="trend-chart-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
+            <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+            <span id="trend-heading-text">Theme trend</span>
+          </h2>
+          <div id="trend-legend" class="flex flex-wrap items-center gap-lg"></div>
+        </div>
+
+        <!-- Hint (left, fades out after the first pin) + Compare weeks pill (right) -->
+        <div class="flex flex-wrap items-end justify-between gap-md -mb-sm">
+          <div id="chart-pin-hint" aria-hidden="true" class="flex items-end gap-xs pl-xl text-on-mint-soft transition-opacity duration-300 ease-out select-none">
+            <span class="relative inline-block font-handwritten text-xl font-bold leading-none whitespace-nowrap px-1 text-black pb-1">
+              <svg aria-hidden="true" viewBox="0 0 200 28" preserveAspectRatio="none" class="pointer-events-none absolute -left-1 -right-1 top-1/2 -translate-y-1/2 w-[calc(100%+8px)] h-7 -z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 10 C 48 6, 128 8, 197 6 L 193 21 C 136 24, 58 21, 2 24 Z" fill="#9EFF00" fill-opacity="0.65"></path>
+              </svg>
+              Click any week to compare
+            </span>
+            <!-- Larger curved arrow, pointing down at the chart's week columns -->
+            <svg viewBox="0 0 48 40" class="w-12 h-10 shrink-0 -mb-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 6 C 22 4, 34 14, 36 34" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M29.5 28.5 L 36.3 35 L 42 27.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <button id="compare-mode-btn" type="button" aria-pressed="false" class="ml-auto inline-flex items-center gap-sm px-lg py-sm rounded-full border border-mint bg-transparent text-on-mint-soft font-label text-label-lg font-semibold hover:bg-mint-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">push_pin</span>
+            <span id="compare-mode-label">Compare weeks</span>
+          </button>
+        </div>
+
+        <div class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
+          <svg id="trend-chart" viewBox="0 0 960 280" class="w-full min-w-[640px] h-auto" role="img" aria-label="Line chart of review theme counts by week"></svg>
+        </div>
+
+        <!-- Pinned weeks comparison (click a week on the chart to pin it) -->
+        <div id="pin-compare" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-title text-lg font-bold text-on-surface">Compare pinned weeks</h3>
+              <p id="pin-hint" hidden data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted"></p>
+            </div>
+            <button id="pin-clear-btn" type="button" hidden class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">close</span>
+              <span data-design-text-token="label-lg">Clear</span>
+            </button>
+          </div>
+          <!-- Empty state (no pins yet) -->
+          <div id="pin-empty" class="flex items-start gap-md p-lg rounded-md bg-surface-subtle border border-dashed border-border">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-mint-soft text-on-mint-soft shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">push_pin</span>
+            </span>
+            <p class="font-body text-base text-on-surface flex flex-col gap-xs pt-sm">
+              <span><strong class="font-semibold">Step 1:</strong> Click a week on the chart.</span>
+              <span><strong class="font-semibold">Step 2:</strong> Click a second week. We'll compare them side by side.</span>
+            </p>
+          </div>
+          <!-- Pinned weeks as removable chips -->
+          <div id="pin-chips" hidden class="flex flex-wrap items-center gap-sm"></div>
+          <div id="pin-table-wrap" hidden class="overflow-x-auto">
+            <table id="pin-table" class="w-full min-w-max border-collapse font-label text-label-lg text-on-surface tabular-nums"></table>
+          </div>
+        </div>
+      </section>
+
       <!-- 5. What users are saying -->
       <section aria-labelledby="quotes-heading" class="flex flex-col gap-lg">
         <h2 id="quotes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
@@ -342,52 +445,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
-      <!-- 8. Trend chart: theme counts per week (from weeks.json theme_series) -->
-      <section aria-labelledby="trend-chart-heading" class="flex flex-col gap-lg">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-          <h2 id="trend-chart-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
-            <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
-            <span id="trend-heading-text">Theme trend</span>
-          </h2>
-          <div id="trend-legend" class="flex flex-wrap items-center gap-lg"></div>
-        </div>
-
-        <!-- Handwritten hint: points down at the chart's week columns; fades out after the first pin -->
-        <div id="chart-pin-hint" aria-hidden="true" class="flex items-end gap-xs pl-xl -mb-sm text-on-mint-soft transition-opacity duration-300 ease-out select-none">
-          <span class="relative inline-block font-handwritten text-[18px] leading-none whitespace-nowrap px-1 text-black pb-1">
-            <svg aria-hidden="true" viewBox="0 0 200 28" preserveAspectRatio="none" class="pointer-events-none absolute -left-1 -right-1 top-1/2 -translate-y-1/2 w-[calc(100%+8px)] h-6 -z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 10 C 48 6, 128 8, 197 6 L 193 21 C 136 24, 58 21, 2 24 Z" fill="#9EFF00" fill-opacity="0.65"></path>
-            </svg>
-            Click any week to compare
-          </span>
-          <svg viewBox="0 0 32 24" class="w-7 h-6 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 4 C 14 4, 21 9, 22 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-            <path d="M17.5 16.5 L 22.2 21 L 26.2 15.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </div>
-
-        <div class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] overflow-x-auto">
-          <svg id="trend-chart" viewBox="0 0 960 280" class="w-full min-w-[640px] h-auto" role="img" aria-label="Line chart of review theme counts by week"></svg>
-        </div>
-
-        <!-- Pinned weeks comparison (click a week on the chart to pin it) -->
-        <div id="pin-compare" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col gap-md">
-          <div class="flex items-center justify-between gap-md">
-            <div class="flex flex-col gap-xs min-w-0">
-              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Compare pinned weeks</h3>
-              <p id="pin-hint" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Click a week on the chart to pin it. Click it again to unpin.</p>
-            </div>
-            <button id="pin-clear-btn" type="button" hidden class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
-              <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">close</span>
-              <span data-design-text-token="label-lg">Clear</span>
-            </button>
-          </div>
-          <div id="pin-table-wrap" hidden class="overflow-x-auto">
-            <table id="pin-table" class="w-full min-w-max border-collapse font-label text-label-lg text-on-surface tabular-nums"></table>
-          </div>
-        </div>
-      </section>
-
     </main>
 
     <!-- 10. Footer -->
@@ -411,7 +468,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- 9. Floating Approval Gate (Docked Bottom Center, iOS Liquid Glass) -->
-  <aside aria-labelledby="approval-gate-heading" class="fixed bottom-xl left-1/2 -translate-x-1/2 z-40 flex flex-col items-center max-w-[calc(100vw-32px)]">
+  <aside aria-labelledby="approval-gate-heading" style="bottom: calc(24px + env(safe-area-inset-bottom, 0px));" class="fixed left-1/2 -translate-x-1/2 z-40 flex flex-col items-center max-w-[calc(100vw-32px)] max-sm:left-0 max-sm:right-0 max-sm:transform-none max-sm:max-w-none max-sm:px-lg">
+    <!-- Mobile bottom sheet backdrop: tap to close -->
+    <div id="sheet-backdrop" hidden class="sm:hidden fixed inset-0 bg-black/50"></div>
     <!-- Collapsed slim bar (default) -->
     <div id="approval-collapsed-bar" class="cursor-pointer bg-mint-soft/75 backdrop-blur-xl border border-mint/40 ring-1 ring-mint/25 rounded-full pl-xl pr-md py-md shadow-[0_10px_36px_rgba(0,208,156,0.18),0_4px_16px_rgba(68,71,91,0.08)] flex items-center gap-xl">
       <div class="flex items-center gap-sm min-w-0">
@@ -432,16 +491,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- Expanded panel (opens upward on click) -->
-    <div id="approval-expanded-panel" hidden class="w-[calc(100vw-32px)] max-w-4xl max-h-[839px] overflow-y-auto bg-surface/85 backdrop-blur-xl border border-surface/90 ring-1 ring-border rounded-lg p-xl shadow-[0_16px_48px_rgba(68,71,91,0.16)] flex flex-col gap-lg" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
-      <!-- Collapse chevron: sticky, so it stays pinned top right while the panel scrolls -->
-      <div class="sticky top-0 z-20 h-0 -mb-lg flex justify-end pointer-events-none">
+    <div id="approval-expanded-panel" hidden role="dialog" aria-labelledby="approval-gate-heading" class="w-[calc(100vw-32px)] max-w-4xl max-h-[839px] overflow-y-auto bg-surface/85 backdrop-blur-xl border border-surface/90 ring-1 ring-border rounded-lg p-xl shadow-[0_16px_48px_rgba(68,71,91,0.16)] flex flex-col gap-lg max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:w-full max-sm:max-w-none max-sm:max-h-[85vh] max-sm:rounded-b-none max-sm:rounded-t-lg max-sm:bg-surface max-sm:border-x-0 max-sm:border-b-0 max-sm:pt-0 max-sm:pb-[calc(24px+env(safe-area-inset-bottom,0px))]" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
+      <!-- Collapse chevron (sm+): sticky, so it stays pinned top right while the panel scrolls -->
+      <div class="sticky top-0 z-20 h-0 -mb-lg flex justify-end pointer-events-none max-sm:hidden">
         <button id="collapse-approval-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse approval gate" class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-mint-soft border border-mint text-on-mint-soft shadow-[0_2px_8px_rgba(0,208,156,0.18)] hover:bg-mint/25 hover:border-on-mint-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 shrink-0">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">expand_more</span>
         </button>
       </div>
 
-      <header class="flex items-start justify-between gap-md pr-14">
-        <div class="flex flex-col gap-xs">
+      <!-- Mobile: sticky sheet header with its own close button -->
+      <header class="flex items-start justify-between gap-md pr-14 max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:-mx-xl max-sm:px-xl max-sm:pt-lg max-sm:pb-md max-sm:bg-surface max-sm:border-b max-sm:border-border max-sm:items-center">
+        <div class="flex flex-col gap-xs min-w-0">
           <div class="flex items-center gap-sm">
             <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">verified_user</span>
             <h2 id="approval-gate-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
@@ -455,6 +515,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Nothing is saved or emailed until a human approves.
           </p>
         </div>
+        <button id="sheet-close-btn" type="button" aria-label="Close approval gate" class="sm:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-mint-soft border border-mint text-on-mint-soft hover:bg-mint/25 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">expand_more</span>
+        </button>
       </header>
 
       <!-- Previews: Google Doc entry & Email draft -->
@@ -520,6 +583,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </div>
 
+      <!-- Mobile: full-width Close at the bottom of the sheet -->
+      <button id="sheet-close-bottom-btn" type="button" class="sm:hidden w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">Close</button>
+
     </div>
   </aside>
 
@@ -539,13 +605,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Theme colours: pill background = 15% tint of colour, text = darker shade.
       var THEME_STYLES = {
-        'App bugs and performance':         { color: '#EB5B3C', ink: '#8C1800' },
-        'Charges and fees':                 { color: '#00D09C', ink: '#00513B' },
-        'Customer support':                 { color: '#4F46E5', ink: '#3730A3' },
-        'Payments and withdrawals':         { color: '#D97706', ink: '#92400E' },
-        'Trading and investing experience': { color: '#7C7E8C', ink: '#44475B' }
+        'App bugs and performance':         { color: '#EB5B3C', ink: '#8C1800', inkDark: '#FF9A82' },
+        'Charges and fees':                 { color: '#00D09C', ink: '#00513B', inkDark: '#5EEBC4' },
+        'Customer support':                 { color: '#4F46E5', ink: '#3730A3', inkDark: '#A5A1FF' },
+        'Payments and withdrawals':         { color: '#D97706', ink: '#92400E', inkDark: '#FBBF24' },
+        'Trading and investing experience': { color: '#7C7E8C', ink: '#44475B', inkDark: '#C4C5CE' }
       };
-      var FALLBACK_THEME = { color: '#7C7E8C', ink: '#44475B' };
+      var FALLBACK_THEME = { color: '#7C7E8C', ink: '#44475B', inkDark: '#C4C5CE' };
+
+      // ---------- theme (light / true-black dark) ----------
+      function isDark() { return document.documentElement.classList.contains('dark'); }
+      // Colours the SVG chart needs (attributes, so they are picked per theme on render).
+      function chartPalette() {
+        return isDark()
+          ? { marker: '#A3A3A3', halo: '#0A0A0A', strong: '#F5F5F5', chip: '#06261D', chipText: '#5EEBC4' }
+          : { marker: '#44475B', halo: '#FFFFFF', strong: '#44475B', chip: '#E8FBF6', chipText: '#00513B' };
+      }
+      function inkFor(s) { return isDark() ? s.inkDark : s.ink; }
 
       var DATA = null;
 
@@ -591,7 +667,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function applyThemePill(node, name) {
         var s = themeStyle(name);
         node.style.backgroundColor = tint(s.color, 0.15);
-        node.style.color = s.ink;
+        // Text colour comes from .theme-pill, so it follows light/dark without a re-render.
+        node.style.setProperty('--pill-ink', s.ink);
+        node.style.setProperty('--pill-ink-dark', s.inkDark);
+        node.classList.add('theme-pill');
       }
 
       // Only http(s) links are allowed out of the data (blocks javascript: etc.).
@@ -826,8 +905,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         (week.quotes || []).forEach(function (q) {
           var card = outlinedCard();
           var top = el('div', 'flex flex-col gap-sm');
-          var icon = el('span', 'material-symbols-outlined text-[28px] text-mint', 'format_quote');
-          icon.setAttribute('aria-hidden', 'true');
+          // Inline SVG quote mark (mint, 28px).
+          var icon = svgEl('svg', { viewBox: '0 0 24 24', width: 28, height: 28, fill: 'currentColor', 'aria-hidden': 'true', 'class': 'text-mint shrink-0' });
+          icon.appendChild(svgEl('path', { d: 'M4 18.5V13c0-4.4 2.3-7.5 6.3-8.5l.9 1.8C8.9 7.1 7.7 8.9 7.6 11H11v7.5H4zm9 0V13c0-4.4 2.3-7.5 6.3-8.5l.9 1.8c-2.3.8-3.5 2.6-3.6 4.7H20v7.5h-7z' }));
           top.appendChild(icon);
 
           var parts = splitTranslation(q.quote);
@@ -946,6 +1026,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         svg.appendChild(xLabels);
 
+        var pal = chartPalette();
+
+        // Compare mode: x-axis week labels become chips (pinned = solid mint).
+        if (compareMode) {
+          var chips = svgEl('g', { 'aria-hidden': 'true' });
+          weeks.forEach(function (w, idx) {
+            var pinnedChip = pinnedWeeks.indexOf(w) >= 0;
+            var cw = weekStartLabel(w).length * 7 + 20;
+            chips.appendChild(svgEl('rect', {
+              x: x(idx) - cw / 2, y: 245, width: cw, height: 22, rx: 11,
+              fill: pinnedChip ? '#00D09C' : pal.chip, stroke: '#00D09C', 'stroke-width': 1
+            }));
+          });
+          svg.insertBefore(chips, xLabels);
+        }
+
         // Marked weeks = selected week + pinned weeks. Dashed lines go under the series.
         var marked = [];
         weeks.forEach(function (w, idx) {
@@ -954,12 +1050,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         marked.forEach(function (idx) {
           svg.appendChild(svgEl('line', {
             x1: x(idx), y1: top - 8, x2: x(idx), y2: bottom,
-            stroke: '#44475B', 'stroke-opacity': 0.55, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
+            stroke: pal.marker, 'stroke-opacity': 0.55, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
           }));
         });
-        // Pinned weeks get a darker x-axis label.
+        // Pinned weeks get a stronger x-axis label; in compare mode every label sits on a chip.
         Array.prototype.forEach.call(xLabels.childNodes, function (t, idx) {
-          if (pinnedWeeks.indexOf(weeks[idx]) >= 0) { t.setAttribute('fill', '#44475B'); t.setAttribute('font-weight', '600'); }
+          var isPinned = pinnedWeeks.indexOf(weeks[idx]) >= 0;
+          if (compareMode) {
+            t.setAttribute('fill', isPinned ? '#002116' : pal.chipText);
+            t.setAttribute('font-weight', '600');
+          } else if (isPinned) {
+            t.setAttribute('fill', pal.strong); t.setAttribute('font-weight', '600');
+          }
         });
 
         themes.forEach(function (name) {
@@ -991,15 +1093,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var labelLeft = x(sel) + 32 > 960; // only flip left if the label would leave the chart
           points.forEach(function (p) {
             var st = themeStyle(p.name);
-            var dot = svgEl('circle', { cx: x(sel), cy: p.cy, r: 4, fill: st.color, stroke: '#FFFFFF', 'stroke-width': 1.5 });
+            var dot = svgEl('circle', { cx: x(sel), cy: p.cy, r: 4, fill: st.color, stroke: pal.halo, 'stroke-width': 1.5 });
             var dotTitle = svgEl('title');
             dotTitle.textContent = themeLabel(p.name) + ': ' + p.count;
             dot.appendChild(dotTitle);
             var text = svgEl('text', {
               x: labelLeft ? x(sel) - 8 : x(sel) + 8, y: p.ly + 4,
               'text-anchor': labelLeft ? 'end' : 'start',
-              'class': 'font-label text-label-sm tabular-nums', fill: st.ink,
-              stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round'
+              'class': 'font-label text-label-sm tabular-nums', fill: inkFor(st),
+              stroke: pal.halo, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round'
             });
             text.textContent = String(p.count);
             svg.append(dot, text);
@@ -1029,8 +1131,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // ---------- pinned weeks ----------
+      // ---------- pinned weeks + compare mode ----------
       var pinnedWeeks = [];
+      var compareMode = false;
+      var compareBtn = $('compare-mode-btn');
+      var COMPARE_OFF = 'ml-auto inline-flex items-center gap-sm px-lg py-sm rounded-full border border-mint bg-transparent text-on-mint-soft font-label text-label-lg font-semibold hover:bg-mint-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2';
+      var COMPARE_ON = 'ml-auto inline-flex items-center gap-sm px-lg py-sm rounded-full border border-mint bg-mint text-on-mint font-label text-label-lg font-semibold hover:opacity-90 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2';
+
+      function setCompareMode(on) {
+        compareMode = !!on;
+        compareBtn.className = compareMode ? COMPARE_ON : COMPARE_OFF;
+        compareBtn.setAttribute('aria-pressed', compareMode ? 'true' : 'false');
+        $('compare-mode-label').textContent = compareMode ? 'Comparing: click weeks on the chart' : 'Compare weeks';
+      }
+
+      compareBtn.addEventListener('click', function () {
+        setCompareMode(!compareMode);
+        if (DATA) renderChart(currentWeek ? currentWeek.week : null);
+      });
 
       // Chart hint: fades out after the first pin and stays hidden on later visits.
       var chartHint = $('chart-pin-hint');
@@ -1056,7 +1174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function togglePin(week) {
         var i = pinnedWeeks.indexOf(week);
-        if (i >= 0) pinnedWeeks.splice(i, 1); else { pinnedWeeks.push(week); hideChartHint(); }
+        if (i >= 0) pinnedWeeks.splice(i, 1); else { pinnedWeeks.push(week); hideChartHint(); if (!compareMode) setCompareMode(true); }
         renderChart(currentWeek ? currentWeek.week : null);
         renderPinTable();
         // Keep keyboard focus on the same week after the chart re-renders.
@@ -1095,9 +1213,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var pins = order.filter(function (w) { return pinnedWeeks.indexOf(w) >= 0; }); // oldest -> newest
         $('pin-clear-btn').hidden = pins.length === 0;
         wrap.hidden = pins.length === 0;
-        $('pin-hint').textContent = pins.length === 0
-          ? 'Click a week on the chart to pin it. Click it again to unpin.'
-          : (pins.length === 1 ? 'Pin another week to see the change.' : 'Change compares ' + pins[0] + ' with ' + pins[pins.length - 1] + '.');
+        $('pin-empty').hidden = pins.length > 0;
+        var hint = $('pin-hint');
+        hint.hidden = pins.length === 0;
+        hint.textContent = pins.length === 1
+          ? 'Now click a second week on the chart.'
+          : (pins.length > 1 ? 'Change compares ' + pins[0] + ' with ' + pins[pins.length - 1] + '.' : '');
+
+        // Pinned weeks as bold mint chips; the x unpins.
+        var chipBox = $('pin-chips');
+        chipBox.replaceChildren();
+        chipBox.hidden = pins.length === 0;
+        pins.forEach(function (w) {
+          var chip = el('button', 'inline-flex items-center gap-xs pl-md pr-sm py-xs rounded-full bg-mint text-on-mint font-label text-label-lg font-bold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2');
+          chip.type = 'button';
+          chip.setAttribute('aria-label', 'Unpin ' + w);
+          chip.appendChild(el('span', 'whitespace-nowrap', w));
+          var x = el('span', 'material-symbols-outlined text-[16px]', 'close');
+          x.setAttribute('aria-hidden', 'true');
+          chip.appendChild(x);
+          chip.addEventListener('click', function () { togglePin(w); });
+          chipBox.appendChild(chip);
+        });
         if (!pins.length) return;
 
         var series = DATA.theme_series || {};
@@ -1199,15 +1336,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       // The whole collapsed bar opens the panel (clicks on the Review button bubble up to it).
-      if (collapsedBar) collapsedBar.addEventListener('click', function () {
+      // Below 640px the panel is a bottom sheet with a backdrop (the backdrop is sm:hidden).
+      var sheetBackdrop = $('sheet-backdrop');
+      function openPanel() {
         collapsedBar.hidden = true;
-        if (expandedPanel) expandedPanel.hidden = false;
+        if (expandedPanel) { expandedPanel.hidden = false; expandedPanel.scrollTop = 0; }
+        if (sheetBackdrop) sheetBackdrop.hidden = false;
         if (expandBtn) expandBtn.setAttribute('aria-expanded', 'true');
-      });
-      if (collapseBtn) collapseBtn.addEventListener('click', function () {
+      }
+      function closePanel() {
         if (expandedPanel) expandedPanel.hidden = true;
+        if (sheetBackdrop) sheetBackdrop.hidden = true;
         if (collapsedBar) collapsedBar.hidden = false;
         if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (collapsedBar) collapsedBar.addEventListener('click', openPanel);
+      [collapseBtn, $('sheet-close-btn'), $('sheet-close-bottom-btn'), sheetBackdrop].forEach(function (node) {
+        if (node) node.addEventListener('click', closePanel);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && expandedPanel && !expandedPanel.hidden) closePanel();
       });
       // Each action bumps this, so a late async result can't overwrite a newer message.
       var approvalActionId = 0;
@@ -1316,6 +1464,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         clearTimeout(feeCopyTimer);
         feeCopyTimer = setTimeout(function () { feeCopyLabel.textContent = 'Copy'; }, 1800);
       });
+
+      // ---------- theme toggle (sun/moon); saved in localStorage, else follows the system ----------
+      var themeKey = 'reviewPulseTheme';
+      var themeToggle = $('theme-toggle');
+      function syncThemeToggle() {
+        var dark = isDark();
+        $('theme-toggle-icon').textContent = dark ? 'light_mode' : 'dark_mode';
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      }
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        syncThemeToggle();
+        if (DATA) renderChart(currentWeek ? currentWeek.week : null); // chart colours are SVG attributes
+      }
+      syncThemeToggle();
+      themeToggle.addEventListener('click', function () {
+        var dark = !isDark();
+        try { localStorage.setItem(themeKey, dark ? 'dark' : 'light'); } catch (e) {}
+        applyTheme(dark);
+      });
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSystemChange = function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem(themeKey); } catch (err) {}
+          if (!saved) applyTheme(e.matches);
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+      }
 
       // ---------- week picker + hint ----------
       var weekSelector = $('week-selector');

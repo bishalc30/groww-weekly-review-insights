@@ -1,0 +1,85 @@
+{
+  "week": "Dec 07 to Dec 13",
+  "prev_week": "Nov 30 to Dec 06",
+  "reviews_analysed": 195,
+  "kept": 84,
+  "fee_related": 18,
+  "top_issue": "App bugs and performance",
+  "top_themes": [
+    {
+      "theme": "App bugs and performance",
+      "count": 31,
+      "delta": 9,
+      "example": "asks for font size option"
+    },
+    {
+      "theme": "Charges and fees",
+      "count": 17,
+      "delta": 4,
+      "example": "charges are too high on both profit and capital"
+    },
+    {
+      "theme": "Customer support",
+      "count": 16,
+      "delta": 6,
+      "example": "unable to get response to close account"
+    }
+  ],
+  "quotes": [
+    {
+      "theme": "App bugs and performance",
+      "rating": 1,
+      "quote": "maha Ghatia app...bahut hi baar hang hoti hai aur loss hume bear karna padta hai [Very terrible app... it hangs many times and we have to bear the loss.]"
+    },
+    {
+      "theme": "Charges and fees",
+      "rating": 1,
+      "quote": "It's user friendly but charges are too high compared to its competitor."
+    },
+    {
+      "theme": "Customer support",
+      "rating": 1,
+      "quote": "costumer service is very poor i am waiting in chat for hours but not replying to my query and ended suddenly without asking anything"
+    }
+  ],
+  "trend": [
+    {
+      "theme": "Charges and fees",
+      "this_week": 17,
+      "last_week": 13,
+      "delta": 4
+    },
+    {
+      "theme": "Payments and withdrawals",
+      "this_week": 6,
+      "last_week": 10,
+      "delta": -4
+    },
+    {
+      "theme": "App bugs and performance",
+      "this_week": 31,
+      "last_week": 22,
+      "delta": 9
+    },
+    {
+      "theme": "Customer support",
+      "this_week": 16,
+      "last_week": 10,
+      "delta": 6
+    },
+    {
+      "theme": "Trading and investing experience",
+      "this_week": 14,
+      "last_week": 12,
+      "delta": 2
+    }
+  ],
+  "fee_counts": {
+    "brokerage": 10,
+    "other": 7,
+    "account or platform charges": 1
+  },
+  "pulse_md": "## Weekly Product Pulse: Dec 07 to Dec 13  \n\n**Top themes**  \n- **App bugs & performance (31 reviews)** – frequent hangs, chart failures, install issues, missing UI options.  \n- **Charges & fees (17 reviews)** – brokerage and other fees perceived as excessive and opaque.  \n- **Customer support (16 reviews)** – slow or no response, unresolved account problems, poor communication.  \n\n**What users are saying**  \n- *App bugs & performance*: “maha Ghatia app...bahut hi baar hang hoti hai aur loss hume bear karna padta hai [Very terrible app... it hangs many times and we have to bear the loss.]”  \n- *Charges & fees*: “It's user friendly but charges are too high compared to its competitor.”  \n- *Customer support*: “costumer service is very poor i am waiting in chat for hours but not replying to my query and ended suddenly without asking anything”  \n\n**Key observation**  \nApp‑related complaints rose to 31 reviews, the biggest weekly increase, while support mentions grew by six.  \n\n**Fee confusion**  \nUsers note brokerage and per‑trade charges are unclear; 18 fee‑related reviews call out “too high” fees and missing breakdowns.  \n\n**Action ideas**  \n1. Run a stability sprint to fix chart loading, font‑size, and UI issues; 5 of 31 reviews mention an app update.  \n2. Redesign fee‑breakdown screen to display an itemised list of brokerage, pledge, and other charges.  \n3. Add a support triage channel for account‑closure, IPO, and withdrawal cases with SLA tracking.",
+  "checks_passed": true,
+  "check_issues": []
+}
