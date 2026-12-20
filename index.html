@@ -134,11 +134,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html.dark .theme-pill { color: var(--pill-ink-dark); }
     /* Highlighter behind handwritten hints: solid on black so the black text stays readable. */
     html.dark path[fill="#9EFF00"] { fill-opacity: 1; }
+
+    /* Liquid glass: header, week picker + its menu, theme toggle, review panel, mobile sheet header.
+       Cards and the chart stay solid. */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.6);
+      --glass-solid: #FFFFFF;
+      --glass-border: rgba(255, 255, 255, 0.7);
+      --glass-highlight: rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 1px 2px rgba(68, 71, 91, 0.06), 0 8px 24px rgba(68, 71, 91, 0.10);
+      --glass-shadow-bar: 0 4px 20px rgba(68, 71, 91, 0.06);
+    }
+    html.dark {
+      --glass-bg: rgba(10, 10, 10, 0.55);
+      --glass-solid: #0A0A0A;
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.55);
+      --glass-shadow-bar: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    .glass {
+      background-color: var(--glass-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+    }
+    /* Full-width bars: bottom edge only. */
+    .glass.glass-bar {
+      border-width: 0 0 1px;
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-bar);
+    }
+    @media (max-width: 639.98px) {
+      .glass-sheet-head {
+        background-color: var(--glass-bg);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        backdrop-filter: blur(16px) saturate(1.4);
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-bar);
+      }
+    }
+    /* Solid fallback where backdrop-filter is unsupported. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass { background-color: var(--glass-solid); }
+      @media (max-width: 639.98px) {
+        .glass-sheet-head { background-color: var(--glass-solid); }
+      }
+    }
+    .week-option[aria-selected="true"] { font-weight: 600; }
   </style>
 </head>
 <body class="bg-surface dark:bg-black text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <!-- 1. Sticky Glass Top Bar -->
-  <header class="sticky top-0 z-30 bg-surface/80 dark:bg-black/80 backdrop-blur-md border-b border-border">
+  <header class="sticky top-0 z-30 glass glass-bar">
     <div class="max-w-[1280px] mx-auto px-lg sm:px-xl lg:px-2xl py-lg flex flex-col md:flex-row md:items-center md:justify-between gap-md">
       <div class="flex flex-col gap-xs">
         <div class="flex items-center gap-md">
@@ -173,18 +221,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </svg>
         </div>
 
-        <label for="week-selector" class="sr-only">Select review week</label>
+        <span id="week-selector-label" class="sr-only">Select review week</span>
         <div class="relative z-10 w-full md:w-auto order-2 flex items-center gap-sm">
           <!-- Theme toggle (sun/moon), left of the week picker -->
-          <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-border text-on-surface hover:bg-surface-subtle hover:border-mint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
+          <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass text-on-surface hover:border-mint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint shrink-0">
             <span id="theme-toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
           </button>
         <div class="relative flex-1 md:flex-none">
-          <span class="material-symbols-outlined text-[16px] text-on-mint-soft pointer-events-none absolute left-md top-1/2 -translate-y-1/2" aria-hidden="true">calendar_today</span>
-          <select id="week-selector" autocomplete="off" style="background-image: none;" class="w-full md:w-64 appearance-none bg-mint-soft border border-mint/40 rounded-full pl-9 pr-9 py-sm font-label text-label-lg text-on-mint-soft focus:border-mint focus:ring-1 focus:ring-mint focus:outline-none cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-mint-soft pointer-events-none absolute z-10 left-md top-1/2 -translate-y-1/2" aria-hidden="true">calendar_today</span>
+          <!-- Native select stays as the source of truth; the glass button + listbox below drive it. -->
+          <select id="week-selector" autocomplete="off" tabindex="-1" aria-hidden="true" class="sr-only">
             <option value="" disabled selected>Loading weeks…</option>
           </select>
-          <span class="material-symbols-outlined text-[18px] text-on-mint-soft pointer-events-none absolute right-md top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+          <button id="week-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="week-listbox" aria-labelledby="week-selector-label week-picker-value" class="glass w-full md:w-64 rounded-full pl-9 pr-9 py-sm text-left font-label text-label-lg text-on-mint-soft hover:border-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint cursor-pointer disabled:cursor-default transition-colors duration-state-change ease-state-change">
+            <span id="week-picker-value" class="block truncate">Loading weeks…</span>
+          </button>
+          <span class="material-symbols-outlined text-[18px] text-on-mint-soft pointer-events-none absolute z-10 right-md top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
         </div>
         </div>
       </div>
@@ -256,38 +308,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- 3 + 4. Desktop (lg+): stats 2x2 (~40%) beside Top themes (~60%), equal height. Stacked below lg. -->
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-section lg:gap-xl items-stretch">
-      <!-- 3. Stats: 4 small cards -->
-      <section aria-label="Weekly summary metrics" class="grid grid-cols-1 sm:grid-cols-2 gap-lg items-stretch lg:col-span-2 lg:auto-rows-fr">
-        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+      <!-- 3 + 4. Stats as one row of small inline pills, then Top themes full width. -->
+      <div class="flex flex-col gap-lg">
+      <!-- 3. Stats: 4 inline pills (wrap on small screens) -->
+      <section aria-label="Weekly summary metrics" class="flex flex-wrap items-center gap-sm">
+        <span class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface border border-border shadow-[0_1px_3px_rgba(68,71,91,0.04)] whitespace-nowrap">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Reviews analysed</span>
-          <span id="stat-reviews" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
-        </article>
-
-        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span id="stat-reviews" class="font-label text-label-lg font-semibold text-on-surface tabular-nums">—</span>
+        </span>
+        <span class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface border border-border shadow-[0_1px_3px_rgba(68,71,91,0.04)] whitespace-nowrap">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Explained a real problem</span>
-          <span id="stat-kept" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
-        </article>
-
-        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span id="stat-kept" class="font-label text-label-lg font-semibold text-on-surface tabular-nums">—</span>
+        </span>
+        <span class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface border border-border shadow-[0_1px_3px_rgba(68,71,91,0.04)] whitespace-nowrap">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fee-related</span>
-          <span id="stat-fee" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">—</span>
-        </article>
-
-        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-md p-xl shadow-[0_1px_3px_rgba(68,71,91,0.04)] flex flex-col justify-between gap-sm h-full">
+          <span id="stat-fee" class="font-label text-label-lg font-semibold text-on-surface tabular-nums">—</span>
+        </span>
+        <span class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface border border-border shadow-[0_1px_3px_rgba(68,71,91,0.04)] whitespace-nowrap">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Top issue</span>
-          <span id="stat-top" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-pretty">—</span>
-        </article>
+          <span id="stat-top" class="font-label text-label-lg font-semibold text-on-surface">—</span>
+        </span>
       </section>
 
       <!-- 4. Top themes -->
-      <section aria-labelledby="top-themes-heading" class="flex flex-col gap-lg lg:col-span-3">
+      <section aria-labelledby="top-themes-heading" class="flex flex-col gap-lg">
         <h2 id="top-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-sm">
           <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
           <span>Top themes</span>
         </h2>
-        <div id="themes-grid" class="grid grid-cols-1 gap-xl items-stretch lg:gap-md lg:flex-1 lg:auto-rows-fr">
+        <div id="themes-grid" class="grid grid-cols-1 gap-xl items-stretch lg:gap-md">
           <!-- Filled from weeks.json: top_themes[] (cards below lg, compact rows at lg+) -->
         </div>
       </section>
@@ -491,7 +540,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- Expanded panel (opens upward on click) -->
-    <div id="approval-expanded-panel" hidden role="dialog" aria-labelledby="approval-gate-heading" class="w-[calc(100vw-32px)] max-w-4xl max-h-[839px] overflow-y-auto bg-surface/85 backdrop-blur-xl border border-surface/90 ring-1 ring-border rounded-lg p-xl shadow-[0_16px_48px_rgba(68,71,91,0.16)] flex flex-col gap-lg max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:w-full max-sm:max-w-none max-sm:max-h-[85vh] max-sm:rounded-b-none max-sm:rounded-t-lg max-sm:bg-surface max-sm:border-x-0 max-sm:border-b-0 max-sm:pt-0 max-sm:pb-[calc(24px+env(safe-area-inset-bottom,0px))]" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
+    <div id="approval-expanded-panel" hidden role="dialog" aria-labelledby="approval-gate-heading" class="w-[calc(100vw-32px)] max-w-4xl max-h-[839px] overflow-y-auto glass rounded-lg p-xl flex flex-col gap-lg max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:w-full max-sm:max-w-none max-sm:max-h-[85vh] max-sm:rounded-b-none max-sm:rounded-t-lg max-sm:border-x-0 max-sm:border-b-0 max-sm:pt-0 max-sm:pb-[calc(24px+env(safe-area-inset-bottom,0px))]" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
       <!-- Collapse chevron (sm+): sticky, so it stays pinned top right while the panel scrolls -->
       <div class="sticky top-0 z-20 h-0 -mb-lg flex justify-end pointer-events-none max-sm:hidden">
         <button id="collapse-approval-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse approval gate" class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-mint-soft border border-mint text-on-mint-soft shadow-[0_2px_8px_rgba(0,208,156,0.18)] hover:bg-mint/25 hover:border-on-mint-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 shrink-0">
@@ -500,7 +549,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Mobile: sticky sheet header with its own close button -->
-      <header class="flex items-start justify-between gap-md pr-14 max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:-mx-xl max-sm:px-xl max-sm:pt-lg max-sm:pb-md max-sm:bg-surface max-sm:border-b max-sm:border-border max-sm:items-center">
+      <header class="flex items-start justify-between gap-md pr-14 max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:-mx-xl max-sm:px-xl max-sm:pt-lg max-sm:pb-md glass-sheet-head max-sm:items-center">
         <div class="flex flex-col gap-xs min-w-0">
           <div class="flex items-center gap-sm">
             <span class="material-symbols-outlined text-[20px] text-on-mint-soft" aria-hidden="true">verified_user</span>
@@ -588,6 +637,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </div>
   </aside>
+
+  <!-- Week picker menu: lives at body level so its backdrop blur sees the page, not just the header. -->
+  <ul id="week-listbox" role="listbox" tabindex="-1" hidden aria-labelledby="week-selector-label" class="glass fixed z-50 rounded-lg p-xs overflow-y-auto overscroll-contain focus:outline-none"></ul>
 
   <script>
     /*
@@ -886,7 +938,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           count.appendChild(labelSpan(t.count + (t.count === 1 ? ' review' : ' reviews')));
 
           row.append(pill, count);
-          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty lg:truncate lg:min-w-0 lg:flex-1', t.example || '');
+          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty lg:min-w-0 lg:flex-1', t.example || '');
           example.setAttribute('data-design-text-token', 'body-md');
           if (t.example) example.setAttribute('title', t.example);
           top.append(row, example);
@@ -1530,6 +1582,130 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         try { localStorage.setItem(hintStorageKey, '1'); } catch (e) {}
       });
 
+      // ---------- glass week menu (drives the hidden native select) ----------
+      var weekBtn = $('week-picker-btn');
+      var weekBtnValue = $('week-picker-value');
+      var weekMenu = $('week-listbox');
+      var weekActive = -1;
+
+      function weekOptionNodes() { return weekMenu.querySelectorAll('[role="option"]'); }
+
+      function syncWeekMenu() {
+        var opts = weekSelector.options;
+        var sel = opts[weekSelector.selectedIndex];
+        weekBtnValue.textContent = sel ? sel.textContent : '';
+        var items = [];
+        var anyEnabled = false;
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].disabled) continue;
+          anyEnabled = true;
+          var selected = i === weekSelector.selectedIndex;
+          var li = el('li', 'week-option flex items-center justify-between gap-sm px-md py-sm rounded-md cursor-pointer font-label text-label-lg text-on-surface whitespace-nowrap');
+          li.id = 'week-opt-' + i;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', selected ? 'true' : 'false');
+          li.dataset.index = String(i);
+          li.append(el('span', 'truncate', opts[i].textContent));
+          var check = el('span', 'material-symbols-outlined text-[18px] text-on-mint-soft shrink-0', 'check');
+          check.setAttribute('aria-hidden', 'true');
+          if (!selected) check.classList.add('invisible');
+          li.append(check);
+          items.push(li);
+        }
+        weekMenu.replaceChildren.apply(weekMenu, items);
+        weekBtn.disabled = !anyEnabled;
+      }
+
+      function setWeekActive(pos) {
+        var nodes = weekOptionNodes();
+        if (!nodes.length) return;
+        weekActive = Math.max(0, Math.min(nodes.length - 1, pos));
+        for (var i = 0; i < nodes.length; i++) {
+          var on = i === weekActive;
+          nodes[i].classList.toggle('bg-mint/15', on);
+          nodes[i].classList.toggle('text-on-mint-soft', on);
+          nodes[i].classList.toggle('text-on-surface', !on);
+        }
+        weekMenu.setAttribute('aria-activedescendant', nodes[weekActive].id);
+        nodes[weekActive].scrollIntoView({ block: 'nearest' });
+      }
+
+      function placeWeekMenu() {
+        var r = weekBtn.getBoundingClientRect();
+        var width = Math.max(r.width, 224);
+        var left = Math.min(r.left, window.innerWidth - width - 8);
+        weekMenu.style.top = Math.round(r.bottom + 6) + 'px';
+        weekMenu.style.left = Math.round(Math.max(8, left)) + 'px';
+        weekMenu.style.width = Math.round(width) + 'px';
+        weekMenu.style.maxHeight = Math.max(160, Math.min(320, window.innerHeight - r.bottom - 24)) + 'px';
+      }
+
+      function isWeekMenuOpen() { return !weekMenu.hidden; }
+
+      function openWeekMenu() {
+        if (weekBtn.disabled) return;
+        syncWeekMenu();
+        weekMenu.hidden = false;
+        weekBtn.setAttribute('aria-expanded', 'true');
+        placeWeekMenu();
+        var nodes = weekOptionNodes();
+        var pos = 0;
+        for (var i = 0; i < nodes.length; i++) if (nodes[i].getAttribute('aria-selected') === 'true') pos = i;
+        setWeekActive(pos);
+        weekMenu.focus({ preventScroll: true });
+      }
+
+      function closeWeekMenu(refocus) {
+        if (!isWeekMenuOpen()) return;
+        weekMenu.hidden = true;
+        weekMenu.removeAttribute('aria-activedescendant');
+        weekBtn.setAttribute('aria-expanded', 'false');
+        if (refocus) weekBtn.focus();
+      }
+
+      function chooseWeek(node) {
+        if (!node) return;
+        var idx = parseInt(node.dataset.index, 10);
+        closeWeekMenu(true);
+        if (idx !== weekSelector.selectedIndex) {
+          weekSelector.selectedIndex = idx;
+          weekSelector.dispatchEvent(new Event('change'));
+        }
+      }
+
+      weekBtn.addEventListener('click', function () {
+        if (isWeekMenuOpen()) closeWeekMenu(true); else openWeekMenu();
+      });
+      weekBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openWeekMenu(); }
+      });
+      weekMenu.addEventListener('keydown', function (e) {
+        var nodes = weekOptionNodes();
+        if (e.key === 'ArrowDown') { e.preventDefault(); setWeekActive(weekActive + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setWeekActive(weekActive - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); setWeekActive(0); }
+        else if (e.key === 'End') { e.preventDefault(); setWeekActive(nodes.length - 1); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseWeek(nodes[weekActive]); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeWeekMenu(true); }
+        else if (e.key === 'Tab') { closeWeekMenu(false); }
+      });
+      weekMenu.addEventListener('click', function (e) {
+        var node = e.target.closest ? e.target.closest('[role="option"]') : null;
+        if (node) chooseWeek(node);
+      });
+      weekMenu.addEventListener('mousemove', function (e) {
+        var node = e.target.closest ? e.target.closest('[role="option"]') : null;
+        if (!node) return;
+        var nodes = weekOptionNodes();
+        for (var i = 0; i < nodes.length; i++) if (nodes[i] === node && i !== weekActive) setWeekActive(i);
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (isWeekMenuOpen() && !weekMenu.contains(e.target) && !weekBtn.contains(e.target)) closeWeekMenu(false);
+      });
+      window.addEventListener('resize', function () { if (isWeekMenuOpen()) placeWeekMenu(); });
+      window.addEventListener('scroll', function () { if (isWeekMenuOpen()) placeWeekMenu(); }, { passive: true });
+      weekSelector.addEventListener('change', syncWeekMenu);
+
       function showError(message) {
         var box = $('load-error');
         box.textContent = message;
@@ -1537,6 +1713,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var opt = el('option', null, 'No data');
         opt.value = '';
         weekSelector.replaceChildren(opt);
+        syncWeekMenu();
       }
 
       // ---------- load ----------
@@ -1558,6 +1735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             weekSelector.appendChild(opt);
           });
           weekSelector.selectedIndex = 0;
+          syncWeekMenu();
 
           renderFeeExplainer();
           renderLegend();
