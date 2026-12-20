@@ -182,6 +182,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
     .week-option[aria-selected="true"] { font-weight: 600; }
+
+    /* Download PDF: only #print-sheet (pulse + fee explainer text) prints, black on white. */
+    #print-sheet { display: none; }
+    @media print {
+      @page { margin: 16mm; }
+      html, html.dark { color-scheme: light !important; }
+      html, body { background: #fff !important; color: #000 !important; min-height: 0 !important; }
+      body > *:not(#print-sheet) { display: none !important; }
+      #print-sheet { display: block !important; font-family: Inter, Arial, sans-serif; font-size: 11pt; line-height: 1.55; }
+      #print-sheet * { color: #000 !important; background: transparent !important; box-shadow: none !important; border-color: #000 !important; }
+      #print-sheet svg, #print-sheet button { display: none !important; }
+      #print-sheet h1 { font-size: 18pt; font-weight: 700; margin: 0 0 14pt; }
+      #print-sheet h2 { font-size: 13pt; font-weight: 700; margin: 18pt 0 8pt; break-after: avoid; }
+      #print-sheet h3, #print-sheet h4 { font-size: 11.5pt; font-weight: 700; margin: 10pt 0 4pt; break-after: avoid; }
+      #print-sheet p { margin: 0 0 6pt; }
+      #print-sheet ul, #print-sheet ol { margin: 0 0 8pt; padding-left: 18pt; }
+      #print-sheet ul { list-style: disc; }
+      #print-sheet ol { list-style: decimal; }
+      #print-sheet li { margin: 0 0 3pt; }
+      #print-sheet .print-section { break-inside: auto; }
+      #print-sheet .print-meta { font-size: 9.5pt; }
+    }
   </style>
 </head>
 <body class="bg-surface dark:bg-black text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -336,8 +358,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="w-1 h-5 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
           <span>Top themes</span>
         </h2>
-        <div id="themes-grid" class="grid grid-cols-1 gap-xl items-stretch lg:gap-md">
-          <!-- Filled from weeks.json: top_themes[] (cards below lg, compact rows at lg+) -->
+        <div id="themes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+          <!-- Filled from weeks.json: top_themes[] (equal cards, one row at lg+, stacked below) -->
         </div>
       </section>
       </div>
@@ -614,6 +636,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">Paste into Google Doc</span>
           </button>
 
+          <button id="download-pdf-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-border text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg">Download PDF</span>
+          </button>
+
           <button id="approve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-mint text-on-mint font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 whitespace-nowrap">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
             <span data-design-text-token="label-lg">Approve and open draft</span>
@@ -640,6 +667,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Week picker menu: lives at body level so its backdrop blur sees the page, not just the header. -->
   <ul id="week-listbox" role="listbox" tabindex="-1" hidden aria-labelledby="week-selector-label" class="glass fixed z-50 rounded-lg p-xs overflow-y-auto overscroll-contain focus:outline-none"></ul>
+
+  <!-- Download PDF: filled just before printing; hidden on screen. -->
+  <div id="print-sheet" aria-hidden="true"></div>
 
   <script>
     /*
@@ -924,10 +954,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         grid.replaceChildren();
         (week.top_themes || []).forEach(function (t) {
           var card = outlinedCard();
-          // lg+: compact single row (pill, count, one-liner, delta). Below lg: the card layout as before.
-          card.classList.add('lg:flex-row', 'lg:items-center', 'lg:gap-md', 'lg:px-lg', 'lg:py-md');
-          var top = el('div', 'flex flex-col gap-sm lg:flex-row lg:items-center lg:gap-md lg:flex-1 lg:min-w-0');
-          var row = el('div', 'flex items-center justify-between gap-sm lg:justify-start lg:shrink-0');
+          // Card: pill + count on top, delta chip below, then the full one-liner.
+          card.classList.remove('justify-between');
+          card.classList.add('justify-start', 'gap-md');
+          card.classList.remove('gap-lg');
+          var row = el('div', 'flex items-center justify-between gap-sm');
 
           var pill = el('h3', 'inline-flex items-center px-md py-xs rounded-full font-title text-title-md whitespace-nowrap', themeLabel(t.theme));
           pill.setAttribute('data-design-text-token', 'title-md');
@@ -938,15 +969,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           count.appendChild(labelSpan(t.count + (t.count === 1 ? ' review' : ' reviews')));
 
           row.append(pill, count);
-          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty lg:min-w-0 lg:flex-1', t.example || '');
-          example.setAttribute('data-design-text-token', 'body-md');
-          if (t.example) example.setAttribute('title', t.example);
-          top.append(row, example);
-          card.appendChild(top);
+          card.appendChild(row);
 
-          var bottom = el('div', 'lg:shrink-0');
-          if (t.delta !== null && t.delta !== undefined) bottom.appendChild(deltaChip(t.delta));
-          card.appendChild(bottom);
+          if (t.delta !== null && t.delta !== undefined) {
+            var deltaRow = el('div', 'flex');
+            deltaRow.appendChild(deltaChip(t.delta));
+            card.appendChild(deltaRow);
+          }
+
+          var example = el('p', 'font-body text-body-md text-on-surface-muted text-pretty break-words', t.example || '');
+          example.setAttribute('data-design-text-token', 'body-md');
+          card.appendChild(example);
           grid.appendChild(card);
         });
       }
@@ -1491,6 +1524,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ? 'Copied. Press Ctrl+V (Cmd+V on Mac) in the new Google Doc.'
             : 'Could not copy automatically. Use Copy in the pulse card, then paste it into the new Google Doc.');
         });
+      });
+
+      // ---------- Download PDF (browser print to PDF) ----------
+      function buildPrintSheet(week) {
+        var sheet = $('print-sheet');
+        var fe = (DATA && DATA.fee_explainer) || {};
+        var title = el('h1', null, 'Groww Weekly Pulse - ' + week.week);
+
+        var pulse = el('section', 'print-section');
+        var pulseBody = el('div');
+        renderMarkdown(pulseBody, week.pulse_md);
+        pulse.append(el('h2', null, 'Weekly product pulse'), pulseBody);
+
+        var fee = el('section', 'print-section');
+        fee.appendChild(el('h2', null, fe.title || 'Fee explainer'));
+        if ((fe.bullets || []).length) {
+          var ul = el('ul');
+          fe.bullets.forEach(function (b) { ul.appendChild(el('li', null, b)); });
+          fee.appendChild(ul);
+        }
+        var names = {};
+        ((DATA && DATA.all_sources) || []).forEach(function (src) { names[src.url] = src.name; });
+        if ((fe.sources || []).length) {
+          fee.appendChild(el('h3', null, 'Sources'));
+          var src = el('ul', 'print-meta');
+          fe.sources.forEach(function (u) { src.appendChild(el('li', null, (names[u] ? names[u] + ': ' : '') + u)); });
+          fee.appendChild(src);
+        }
+        if (fe.last_checked) fee.appendChild(el('p', 'print-meta', 'Last checked: ' + fe.last_checked));
+
+        sheet.replaceChildren(title, pulse, fee);
+      }
+
+      $('download-pdf-btn').addEventListener('click', function () {
+        if (!currentWeek) return;
+        buildPrintSheet(currentWeek);
+        var previousTitle = document.title;
+        var restored = false;
+        function restore() {
+          if (restored) return;
+          restored = true;
+          document.title = previousTitle;
+          $('print-sheet').replaceChildren();
+          window.removeEventListener('afterprint', restore);
+        }
+        document.title = 'Groww Weekly Pulse - ' + currentWeek.week;
+        window.addEventListener('afterprint', restore);
+        window.print();
+        // Browsers without afterprint: print() has returned by now, so restore here.
+        if (!('onafterprint' in window)) restore();
       });
 
       // ---------- copy pulse as plain text ----------
